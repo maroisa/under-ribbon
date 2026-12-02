@@ -1,0 +1,19 @@
+~ start
+do change_bg(BG.LIBRARY)
+
+"kalau kamu tidak keberatan, apa kita bisa jalan ke gerbang depan bersama-sama?"
+
+do Transitioner.fade_only()
+do play_text(0)
+do change_bg(BG.END)
+do Transitioner.fade_only()
+
+Alya: Jujur, hari pertamaku di sekolah ini terasa sangat berharga karena ada kamu.
+ucap Alya lembut dengan binar mata yang berseri. 
+Alya: Sampai jumpa besok ya... Aku bakal nunggu momen sekelas sama kamu lagi.
+
+do Transitioner.fade_only()
+do play_text(1)
+do end()
+
+=> END

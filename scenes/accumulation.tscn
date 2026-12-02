@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dsaovuwl6nwry"]
+
+[ext_resource type="Script" uid="uid://bc4joyqp0epqf" path="res://scenes/accumulation.gd" id="1_gq6vx"]
+[ext_resource type="Texture2D" uid="uid://bgunl4m4jdb5" path="res://assets/backgrounds/yard.jpg" id="1_kkhyb"]
+
+[node name="Accumulation" type="TextureRect" unique_id=896111472]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_kkhyb")
+expand_mode = 2
+script = ExtResource("1_gq6vx")
