@@ -38,6 +38,7 @@ func play_text() -> void:
 	var text_length = 0
 	
 	$Label.visible_characters = 0
+	GameManager.add_log("", choice_text[GameManager.hobby_choice])
 	$Label.text = choice_text[GameManager.hobby_choice]
 	text_length = choice_text[GameManager.hobby_choice].length()
 	while $Label.visible_characters < text_length:
@@ -55,6 +56,7 @@ func play_text2() -> void:
 	var text_length = 0
 	
 	$Label.visible_characters = 0
+	GameManager.add_log("", choice_text2[GameManager.hobby_choice])
 	$Label.text = choice_text2[GameManager.hobby_choice]
 	text_length = choice_text2[GameManager.hobby_choice].length()
 	while $Label.visible_characters < text_length:
@@ -74,6 +76,7 @@ func play_text_kerja() -> void:
 	var text_length = 0
 	
 	$Label.visible_characters = 0
+	GameManager.add_log("", text)
 	$Label.text = text
 	text_length = text.length()
 	while $Label.visible_characters < text_length:
@@ -93,6 +96,7 @@ func play_obrolansingkat():
 	var text_length = 0
 	
 	$Label.visible_characters = 0
+	GameManager.add_log("", text)
 	$Label.text = text
 	text_length = text.length()
 	while $Label.visible_characters < text_length:
@@ -112,6 +116,7 @@ func play_obrolansingkat2() -> void:
 	var text_length = 0
 	
 	$Label.visible_characters = 0
+	GameManager.add_log("", text)
 	$Label.text = text
 	text_length = text.length()
 	while $Label.visible_characters < text_length:

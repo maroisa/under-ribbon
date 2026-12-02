@@ -45,6 +45,7 @@ func play_text(choice: int) -> void:
 	var text_length = 0
 	
 	for i in texts[choice]:
+		GameManager.add_log("", i)
 		$Label.visible_characters = 0
 		$Label.text = i
 		text_length = i.length()

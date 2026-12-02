@@ -69,9 +69,17 @@ var mutation_cooldown: Timer = Timer.new()
 ## Indicator to show that player can progress dialogue.
 @onready var progress: Polygon2D = %Progress
 
+## Container and label for dialogue history log.
+@onready var log_container: ColorRect = %LogContainer
+@onready var log_label: Label = %LogLabel
+
+var log_scroll: ScrollContainer = null
+
 
 func _ready() -> void:
 	balloon.hide()
+	log_container.hide()
+	_setup_log_ui()
 	Engine.get_singleton("DialogueManager").mutated.connect(_on_mutated)
 
 	# If the responses menu doesn't have a next action set, use this one
@@ -82,7 +90,7 @@ func _ready() -> void:
 	add_child(mutation_cooldown)
 	
 	$Balloon/M2/HelperContainer/SkipButton.pressed.connect(func(): pass)
-	$Balloon/M2/HelperContainer/LogButton.pressed.connect(func(): pass)
+	$Balloon/M2/HelperContainer/LogButton.pressed.connect(_toggle_log)
 	$Balloon/M2/HelperContainer/PauseButton.toggled.connect(func(toggle_mode: bool):
 		get_tree().paused = toggle_mode)
 
@@ -151,6 +159,10 @@ func apply_dialogue_line() -> void:
 
 	dialogue_label.show()
 	if not dialogue_line.text.is_empty():
+		var speaker: String = tr(dialogue_line.character, "dialogue") if not dialogue_line.character.is_empty() else ""
+		GameManager.add_log(speaker, dialogue_line.text)
+		if log_container.visible:
+			_refresh_log_text()
 		dialogue_label.type_out()
 		await dialogue_label.finished_typing
 
@@ -196,6 +208,10 @@ func _on_mutated(mutation: Dictionary) -> void:
 
 
 func _on_balloon_gui_input(event: InputEvent) -> void:
+	if log_container.visible:
+		get_viewport().set_input_as_handled()
+		return
+
 	# See if we need to skip typing of the dialogue
 	if dialogue_label.is_typing:
 		var mouse_was_clicked: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed()
@@ -218,7 +234,66 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 
 
 func _on_responses_menu_response_selected(response: DialogueResponse) -> void:
+	if log_container.visible:
+		return
+	GameManager.add_log("> Pilihan (%s)" % GameManager.username, response.text)
 	next(response.next_id)
+
+func _setup_log_ui() -> void:
+	log_container.process_mode = Node.PROCESS_MODE_ALWAYS
+	log_container.mouse_filter = Control.MOUSE_FILTER_STOP
+	log_container.gui_input.connect(func(event: InputEvent) -> void:
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
+			$AnimationPlayer.play("log_hide")
+			get_viewport().set_input_as_handled()
+	)
+
+	# Pastikan tombol HelperContainer tetap berada di layer atas agar LogButton bisa diklik untuk menutup log
+	balloon.move_child($Balloon/M2, -1)
+
+	log_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	log_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	log_label.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+
+	var label_parent: Node = log_label.get_parent()
+	if label_parent is ScrollContainer:
+		log_scroll = label_parent
+	else:
+		log_scroll = ScrollContainer.new()
+		log_scroll.name = "LogScroll"
+		log_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		log_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		log_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		label_parent.add_child(log_scroll)
+		log_label.reparent(log_scroll)
+		log_label.owner = self
+
+func _toggle_log() -> void:
+	if log_container.visible:
+		$AnimationPlayer.play("log_hide")
+		return
+
+	_refresh_log_text()
+	$AnimationPlayer.play("log_show")
+	await get_tree().process_frame
+	if is_instance_valid(log_scroll):
+		log_scroll.scroll_vertical = int(log_scroll.get_v_scroll_bar().max_value)
+
+func _refresh_log_text() -> void:
+	if GameManager.dialogue_log.is_empty():
+		log_label.text = "Belum ada riwayat dialog."
+		return
+
+	var entries: PackedStringArray = []
+	for item: Dictionary in GameManager.dialogue_log:
+		var speaker: String = item["speaker"]
+		var text: String = item["text"]
+		if speaker.is_empty():
+			entries.append(text)
+		else:
+			entries.append("%s: %s" % [speaker, text])
+
+	log_label.text = "\n\n".join(entries)
 
 func change_bg(bg: Texture2D):
 	$Balloon.texture = bg

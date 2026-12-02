@@ -20,6 +20,7 @@ func _ready() -> void:
 		%SettingsTab.show())
 	
 	%MainTab/C/VB/StartButton.pressed.connect(func():
+		GameManager.reset_points()
 		Transitioner.fade_to(next_scene))
 	
 	%SettingsTab/BackButton.pressed.connect(func():

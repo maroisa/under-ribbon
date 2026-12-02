@@ -23,6 +23,28 @@ var visual: int = 0
 var verbal: int = 0
 var intuitive: int = 0
 
+var dialogue_log: Array[Dictionary] = []
+var _bbcode_regex: RegEx = RegEx.create_from_string("\\[/?[a-zA-Z0-9_= #]+\\]")
+
+
+func add_log(speaker: String, text: String) -> void:
+	var clean_text: String = _strip_bbcode(text).strip_edges()
+	if clean_text.is_empty():
+		return
+	dialogue_log.append({
+		"speaker": _strip_bbcode(speaker).strip_edges(),
+		"text": clean_text,
+	})
+
+
+func clear_log() -> void:
+	dialogue_log.clear()
+
+
+func _strip_bbcode(source: String) -> String:
+	var replaced: String = source.replace("[br]", "\n").replace("[/br]", "")
+	return _bbcode_regex.sub(replaced, "", true)
+
 
 func add_relation(amount: int) -> void:
 	relation += amount
@@ -53,6 +75,7 @@ func reset_points() -> void:
 	visual = 0
 	verbal = 0
 	intuitive = 0
+	clear_log()
 
 func can_unlock_6c() -> bool:
 	return relation >= 1
