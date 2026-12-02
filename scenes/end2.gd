@@ -31,10 +31,13 @@ func play_text(choice: int) -> void:
 		$Label.text = i
 		text_length = i.length()
 		while $Label.visible_characters < text_length:
+			if GameManager.is_skipping:
+				$Label.visible_characters = text_length
+				break
 			$Label.visible_characters += 1
-			await get_tree().create_timer(0.01).timeout
+			await get_tree().create_timer(0.01, false).timeout
 		
-		await get_tree().create_timer(1).timeout
+		await get_tree().create_timer(0.08 if GameManager.is_skipping else 1.0, false).timeout
 	$Label.text = ""
 	$Label.visible_characters = 0
 

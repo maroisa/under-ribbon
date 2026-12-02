@@ -12,8 +12,17 @@ const ENDING_SCENE_PATHS: Dictionary = {
 	Ending.END_3: "res://scenes/end3.tscn",
 }
 
+signal skip_stopped
+
 var username: String = "Budi"
 var hobby_choice: int = 4
+var is_skipping: bool = false
+
+
+func stop_skip() -> void:
+	if is_skipping:
+		is_skipping = false
+		skip_stopped.emit()
 
 var relation: int = 0
 var active: int = 0

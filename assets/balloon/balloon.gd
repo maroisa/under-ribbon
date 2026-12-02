@@ -43,6 +43,7 @@ var dialogue_line: DialogueLine:
 			dialogue_line = value
 			apply_dialogue_line()
 		else:
+			_stop_skip()
 			# The dialogue has finished so close the balloon
 			if owner == null:
 				queue_free()
@@ -72,8 +73,13 @@ var mutation_cooldown: Timer = Timer.new()
 ## Container and label for dialogue history log.
 @onready var log_container: ColorRect = %LogContainer
 @onready var log_label: Label = %LogLabel
+@onready var skip_button: TextureButton = $Balloon/M2/HelperContainer/SkipButton
+
+const SKIP_DELAY: float = 0.08
 
 var log_scroll: ScrollContainer = null
+var is_skipping: bool = false
+var _is_skip_advancing: bool = false
 
 
 func _ready() -> void:
@@ -89,7 +95,9 @@ func _ready() -> void:
 	mutation_cooldown.timeout.connect(_on_mutation_cooldown_timeout)
 	add_child(mutation_cooldown)
 	
-	$Balloon/M2/HelperContainer/SkipButton.pressed.connect(func(): pass)
+	skip_button.toggle_mode = true
+	skip_button.toggled.connect(_on_skip_toggled)
+	GameManager.skip_stopped.connect(_stop_skip)
 	$Balloon/M2/HelperContainer/LogButton.pressed.connect(_toggle_log)
 	$Balloon/M2/HelperContainer/PauseButton.toggled.connect(func(toggle_mode: bool):
 		get_tree().paused = toggle_mode)
@@ -163,27 +171,40 @@ func apply_dialogue_line() -> void:
 		GameManager.add_log(speaker, dialogue_line.text)
 		if log_container.visible:
 			_refresh_log_text()
-		dialogue_label.type_out()
-		await dialogue_label.finished_typing
+		if is_skipping:
+			dialogue_label.skip_typing()
+		else:
+			dialogue_label.type_out()
+			await dialogue_label.finished_typing
 
 	# Wait for next line
 	if dialogue_line.has_tag("voice"):
-		audio_stream_player.stream = load(dialogue_line.get_tag_value("voice"))
-		audio_stream_player.play()
-		await audio_stream_player.finished
-		next(dialogue_line.next_id)
+		if is_skipping:
+			audio_stream_player.stop()
+			await _advance_skip_after_delay()
+		else:
+			audio_stream_player.stream = load(dialogue_line.get_tag_value("voice"))
+			audio_stream_player.play()
+			await audio_stream_player.finished
+			next(dialogue_line.next_id)
 	elif dialogue_line.responses.size() > 0:
+		_stop_skip()
 		balloon.focus_mode = Control.FOCUS_NONE
 		responses_menu.show()
 		responses_menu.focus_first_item()
 	elif dialogue_line.time != "":
-		var time: float = dialogue_line.text.length() * 0.02 if dialogue_line.time == "auto" else dialogue_line.time.to_float()
-		await get_tree().create_timer(time).timeout
-		next(dialogue_line.next_id)
+		if is_skipping:
+			await _advance_skip_after_delay()
+		else:
+			var time: float = dialogue_line.text.length() * 0.02 if dialogue_line.time == "auto" else dialogue_line.time.to_float()
+			await get_tree().create_timer(time, false).timeout
+			next(dialogue_line.next_id)
 	else:
 		is_waiting_for_input = true
 		balloon.focus_mode = Control.FOCUS_ALL
 		balloon.grab_focus()
+		if is_skipping:
+			await _advance_skip_after_delay()
 
 
 ## Go to the next line
@@ -207,10 +228,21 @@ func _on_mutated(mutation: Dictionary) -> void:
 		mutation_cooldown.start(0.1)
 
 
+func _exit_tree() -> void:
+	GameManager.is_skipping = false
+
+
 func _on_balloon_gui_input(event: InputEvent) -> void:
 	if log_container.visible:
 		get_viewport().set_input_as_handled()
 		return
+
+	if is_skipping:
+		var clicked: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed()
+		if clicked or event.is_action_pressed(skip_action) or event.is_action_pressed(next_action):
+			get_viewport().set_input_as_handled()
+			_stop_skip()
+			return
 
 	# See if we need to skip typing of the dialogue
 	if dialogue_label.is_typing:
@@ -268,11 +300,58 @@ func _setup_log_ui() -> void:
 		log_label.reparent(log_scroll)
 		log_label.owner = self
 
+func _on_skip_toggled(toggled_on: bool) -> void:
+	if not toggled_on:
+		_stop_skip()
+		return
+
+	if log_container.visible:
+		$AnimationPlayer.play("log_hide")
+
+	if is_instance_valid(dialogue_line) and dialogue_line.responses.size() > 0:
+		_stop_skip()
+		return
+
+	is_skipping = true
+	GameManager.is_skipping = true
+
+	if dialogue_label.is_typing:
+		dialogue_label.skip_typing()
+	elif is_waiting_for_input and is_instance_valid(dialogue_line):
+		_advance_skip_after_delay()
+
+
+func _stop_skip() -> void:
+	is_skipping = false
+	GameManager.is_skipping = false
+	if is_instance_valid(skip_button) and skip_button.button_pressed:
+		skip_button.set_pressed_no_signal(false)
+
+
+func _advance_skip_after_delay() -> void:
+	if _is_skip_advancing:
+		return
+	_is_skip_advancing = true
+	var current_line: DialogueLine = dialogue_line
+	await get_tree().create_timer(SKIP_DELAY, false).timeout
+	_is_skip_advancing = false
+
+	if not is_skipping or log_container.visible or not is_instance_valid(current_line) or dialogue_line != current_line:
+		return
+	if dialogue_line.responses.size() > 0:
+		_stop_skip()
+		return
+
+	is_waiting_for_input = false
+	next(dialogue_line.next_id)
+
+
 func _toggle_log() -> void:
 	if log_container.visible:
 		$AnimationPlayer.play("log_hide")
 		return
 
+	_stop_skip()
 	_refresh_log_text()
 	$AnimationPlayer.play("log_show")
 	await get_tree().process_frame

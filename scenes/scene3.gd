@@ -15,6 +15,7 @@ func _ready() -> void:
 	$Overlay/C/VB/LineEdit.text_submitted.connect(submit_modal)
 
 func show_modal():
+	GameManager.stop_skip()
 	$BG.show()
 	$Overlay.show()
 	await on_submitted

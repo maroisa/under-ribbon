@@ -42,10 +42,13 @@ func play_text() -> void:
 	$Label.text = choice_text[GameManager.hobby_choice]
 	text_length = choice_text[GameManager.hobby_choice].length()
 	while $Label.visible_characters < text_length:
+		if GameManager.is_skipping:
+			$Label.visible_characters = text_length
+			break
 		$Label.visible_characters += 1
-		await get_tree().create_timer(0.01).timeout
+		await get_tree().create_timer(0.01, false).timeout
 	
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(0.08 if GameManager.is_skipping else 1.0, false).timeout
 	$Label.text = ""
 	$Label.visible_characters = 0
 
@@ -60,10 +63,13 @@ func play_text2() -> void:
 	$Label.text = choice_text2[GameManager.hobby_choice]
 	text_length = choice_text2[GameManager.hobby_choice].length()
 	while $Label.visible_characters < text_length:
+		if GameManager.is_skipping:
+			$Label.visible_characters = text_length
+			break
 		$Label.visible_characters += 1
-		await get_tree().create_timer(0.01).timeout
+		await get_tree().create_timer(0.01, false).timeout
 	
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(0.08 if GameManager.is_skipping else 1.0, false).timeout
 	$Label.text = ""
 	$Label.visible_characters = 0
 
@@ -80,10 +86,13 @@ func play_text_kerja() -> void:
 	$Label.text = text
 	text_length = text.length()
 	while $Label.visible_characters < text_length:
+		if GameManager.is_skipping:
+			$Label.visible_characters = text_length
+			break
 		$Label.visible_characters += 1
-		await get_tree().create_timer(0.01).timeout
+		await get_tree().create_timer(0.01, false).timeout
 	
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(0.08 if GameManager.is_skipping else 1.0, false).timeout
 	$Label.text = ""
 	$Label.visible_characters = 0
 
@@ -100,10 +109,13 @@ func play_obrolansingkat():
 	$Label.text = text
 	text_length = text.length()
 	while $Label.visible_characters < text_length:
+		if GameManager.is_skipping:
+			$Label.visible_characters = text_length
+			break
 		$Label.visible_characters += 1
-		await get_tree().create_timer(0.01).timeout
+		await get_tree().create_timer(0.01, false).timeout
 	
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(0.08 if GameManager.is_skipping else 1.0, false).timeout
 	$Label.text = ""
 	$Label.visible_characters = 0
 
@@ -120,9 +132,12 @@ func play_obrolansingkat2() -> void:
 	$Label.text = text
 	text_length = text.length()
 	while $Label.visible_characters < text_length:
+		if GameManager.is_skipping:
+			$Label.visible_characters = text_length
+			break
 		$Label.visible_characters += 1
-		await get_tree().create_timer(0.01).timeout
+		await get_tree().create_timer(0.01, false).timeout
 	
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(0.08 if GameManager.is_skipping else 1.0, false).timeout
 	$Label.text = ""
 	$Label.visible_characters = 0
