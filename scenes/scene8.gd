@@ -8,6 +8,7 @@ var texts = [
 
 
 func _ready() -> void:
+	AudioManager.play_evening_bgm()
 	$Label.text = ""
 	$Label.visible_characters = 0
 	

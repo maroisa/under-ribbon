@@ -23,6 +23,7 @@ DialogueManager="*uid://c3rodes2l3gxb"
 Transitioner="*uid://bipid85h6dg61"
 BG="*uid://bq8osynrxc1ln"
 GameManager="*uid://beg0y1gk7px1p"
+AudioManager="*res://globals/audio_manager.gd"
 
 [dialogue_manager]
 
