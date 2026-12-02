@@ -123,17 +123,17 @@ Suasana kelas yang semula tenang seketika berubah riuh. Beberapa murid berhambur
 	
 	- Hobi
 		- Bermain game
-			do end(1)
+			do end(0)
 		- Mendengar musik
-			do end(2)
+			do end(1)
 		- Membaca
-			do end(3)
+			do end(2)
 		- Menulis
-			do end(4)
+			do end(3)
 	
 	- Kerja part-time
-		do end(5)
+		do end(4)
 		=> END
 
-do end(0)
+do end(5)
 => END

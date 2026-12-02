@@ -57,4 +57,4 @@ func play_text(choice: int) -> void:
 	$Label.visible_characters = 0
 
 func end():
-	Transitioner.fade_to(next_scene)
+	GameManager.route_to_ending_scene()

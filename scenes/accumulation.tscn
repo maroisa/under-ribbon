@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://bc4joyqp0epqf" path="res://scenes/accumulation.gd" id="1_gq6vx"]
 [ext_resource type="Texture2D" uid="uid://bgunl4m4jdb5" path="res://assets/backgrounds/yard.jpg" id="1_kkhyb"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kkhyb"]
+bg_color = Color(0, 0, 0, 0.60784316)
+
 [node name="Accumulation" type="TextureRect" unique_id=896111472]
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,3 +15,38 @@ grow_vertical = 2
 texture = ExtResource("1_kkhyb")
 expand_mode = 2
 script = ExtResource("1_gq6vx")
+
+[node name="M" type="MarginContainer" parent="." unique_id=942060334]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 50
+
+[node name="P" type="PanelContainer" parent="M" unique_id=1958052755]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kkhyb")
+
+[node name="M" type="MarginContainer" parent="M/P" unique_id=702837879]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VB" type="VBoxContainer" parent="M/P/M" unique_id=1243398240]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="M/P/M/VB" unique_id=1490675223]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Button" parent="M/P/M/VB" unique_id=222934799]
+layout_mode = 2
+text = "Kembali"
