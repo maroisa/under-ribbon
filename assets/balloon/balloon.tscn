@@ -4,6 +4,15 @@
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="2_a8ve6"]
 [ext_resource type="StyleBox" uid="uid://d3y3451el53mh" path="res://assets/balloon/panel.stylebox" id="2_xh3j6"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_72ixx"]
+[ext_resource type="Texture2D" uid="uid://c2g1kfe82dk" path="res://assets/icons/pause.svg" id="5_iith2"]
+[ext_resource type="Texture2D" uid="uid://bda4eqf0bh7cm" path="res://assets/icons/pause_pressed.svg" id="6_00v5a"]
+[ext_resource type="Texture2D" uid="uid://hxh585d6t8yt" path="res://assets/icons/newspaper.svg" id="6_qg3bx"]
+[ext_resource type="Texture2D" uid="uid://idceg7vno3vs" path="res://assets/icons/pause_hover.svg" id="7_mtjev"]
+[ext_resource type="Texture2D" uid="uid://uidymrjgoqh3" path="res://assets/icons/skip.svg" id="8_vr36s"]
+[ext_resource type="Texture2D" uid="uid://caujancwmpumo" path="res://assets/icons/skip_pressed.svg" id="9_3hkp2"]
+[ext_resource type="Texture2D" uid="uid://csb7fsv30ds5o" path="res://assets/icons/skip_hover.svg" id="10_5u0j7"]
+[ext_resource type="Texture2D" uid="uid://c7xg50a85jy7p" path="res://assets/icons/newspaper_pressed.svg" id="12_1htpp"]
+[ext_resource type="Texture2D" uid="uid://dfswtj66bes30" path="res://assets/icons/newspaper_hover.svg" id="13_kjes6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spyqn"]
 content_margin_left = 20.0
@@ -253,6 +262,49 @@ polygon = PackedVector2Array(0, 0, 10, 10, 20, 0)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Balloon/VB/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/Control" unique_id=1602634471]
 libraries/ = SubResource("AnimationLibrary_1337t")
 autoplay = &"progress"
+
+[node name="M2" type="MarginContainer" parent="Balloon" unique_id=773795254]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HelperContainer" type="HBoxContainer" parent="Balloon/M2" unique_id=100439409]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="PauseButton" type="TextureButton" parent="Balloon/M2/HelperContainer" unique_id=484280502]
+process_mode = 3
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+toggle_mode = true
+texture_normal = ExtResource("5_iith2")
+texture_pressed = ExtResource("6_00v5a")
+texture_hover = ExtResource("7_mtjev")
+stretch_mode = 4
+
+[node name="SkipButton" type="TextureButton" parent="Balloon/M2/HelperContainer" unique_id=1379143724]
+process_mode = 3
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("8_vr36s")
+texture_pressed = ExtResource("9_3hkp2")
+texture_hover = ExtResource("10_5u0j7")
+stretch_mode = 0
+
+[node name="LogButton" type="TextureButton" parent="Balloon/M2/HelperContainer" unique_id=665337423]
+process_mode = 3
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("6_qg3bx")
+texture_pressed = ExtResource("12_1htpp")
+texture_hover = ExtResource("13_kjes6")
+stretch_mode = 0
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1162558754]
 unique_name_in_owner = true

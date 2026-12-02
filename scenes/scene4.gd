@@ -4,7 +4,7 @@ extends Node
 @onready var next_scene2 = preload("res://scenes/scene6.tscn")
 
 
-var dialogue = preload("res://assets/dialogue/scene4.dialogue")
+@onready var dialogue = preload("res://assets/dialogue/scene4.dialogue")
 
 func _ready() -> void:
 	DialogueManager.show_dialogue_balloon(dialogue)

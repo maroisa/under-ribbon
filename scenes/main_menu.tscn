@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://duis030xvuoa3" path="res://scenes/main_menu.gd" id="1_ekxnf"]
 [ext_resource type="Texture2D" uid="uid://cxoy373184fkr" path="res://assets/backgrounds/class.jpg" id="1_l6cm7"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqqt6"]
+bg_color = Color(0, 0, 0, 0.39215687)
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l6cm7"]
 content_margin_left = 10.0
 content_margin_top = 10.0
@@ -50,33 +53,44 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 150
+theme_override_constants/margin_left = 100
 theme_override_constants/margin_top = 50
-theme_override_constants/margin_right = 150
+theme_override_constants/margin_right = 100
 theme_override_constants/margin_bottom = 50
 
-[node name="MainTab" type="VBoxContainer" parent="BG/M" unique_id=1349869048]
-visible = false
+[node name="P" type="PanelContainer" parent="BG/M" unique_id=236944439]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bqqt6")
+
+[node name="M" type="MarginContainer" parent="BG/M/P" unique_id=1944897021]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="MainTab" type="VBoxContainer" parent="BG/M/P/M" unique_id=1349869048]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="TitleLabel" type="Label" parent="BG/M/MainTab" unique_id=322985590]
+[node name="TitleLabel" type="Label" parent="BG/M/P/M/MainTab" unique_id=322985590]
 layout_mode = 2
 size_flags_vertical = 1
 theme_override_font_sizes/font_size = 60
 text = "UNDER RIBBON"
 
-[node name="C" type="CenterContainer" parent="BG/M/MainTab" unique_id=1483370658]
+[node name="C" type="CenterContainer" parent="BG/M/P/M/MainTab" unique_id=1483370658]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
 
-[node name="VB" type="VBoxContainer" parent="BG/M/MainTab/C" unique_id=1010204081]
+[node name="VB" type="VBoxContainer" parent="BG/M/P/M/MainTab/C" unique_id=1010204081]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
 
-[node name="StartButton" type="Button" parent="BG/M/MainTab/C/VB" unique_id=433427300]
+[node name="StartButton" type="Button" parent="BG/M/P/M/MainTab/C/VB" unique_id=433427300]
 custom_minimum_size = Vector2(160, 48)
 layout_mode = 2
 theme_override_constants/outline_size = 2
@@ -87,7 +101,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_ekxnf")
 text = "START"
 alignment = 0
 
-[node name="SettingButton" type="Button" parent="BG/M/MainTab/C/VB" unique_id=1989611896]
+[node name="SettingButton" type="Button" parent="BG/M/P/M/MainTab/C/VB" unique_id=1989611896]
 custom_minimum_size = Vector2(160, 48)
 layout_mode = 2
 theme_override_constants/outline_size = 2
@@ -98,7 +112,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_ekxnf")
 text = "SETTINGS"
 alignment = 0
 
-[node name="ExitButton" type="Button" parent="BG/M/MainTab/C/VB" unique_id=1199903267]
+[node name="ExitButton" type="Button" parent="BG/M/P/M/MainTab/C/VB" unique_id=1199903267]
 custom_minimum_size = Vector2(160, 48)
 layout_mode = 2
 theme_override_constants/outline_size = 2
@@ -109,11 +123,12 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_ekxnf")
 text = "EXIT"
 alignment = 0
 
-[node name="SettingsTab" type="VBoxContainer" parent="BG/M" unique_id=12176752]
+[node name="SettingsTab" type="VBoxContainer" parent="BG/M/P/M" unique_id=12176752]
+unique_name_in_owner = true
 visible = false
 layout_mode = 2
 
-[node name="BackButton" type="Button" parent="BG/M/SettingsTab" unique_id=1318298081]
+[node name="BackButton" type="Button" parent="BG/M/P/M/SettingsTab" unique_id=1318298081]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_constants/outline_size = 2
@@ -123,15 +138,15 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_ekxnf")
 text = "< Kembali"
 alignment = 0
 
-[node name="Fullscreen" type="HBoxContainer" parent="BG/M/SettingsTab" unique_id=740771572]
+[node name="Fullscreen" type="HBoxContainer" parent="BG/M/P/M/SettingsTab" unique_id=740771572]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="Label" type="Label" parent="BG/M/SettingsTab/Fullscreen" unique_id=958189889]
+[node name="Label" type="Label" parent="BG/M/P/M/SettingsTab/Fullscreen" unique_id=958189889]
 custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
 text = "Fullscreen"
 
-[node name="CheckButton" type="CheckButton" parent="BG/M/SettingsTab/Fullscreen" unique_id=729244528]
+[node name="CheckButton" type="CheckButton" parent="BG/M/P/M/SettingsTab/Fullscreen" unique_id=729244528]
 layout_mode = 2

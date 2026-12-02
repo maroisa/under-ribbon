@@ -124,12 +124,16 @@ Suasana kelas yang semula tenang seketika berubah riuh. Beberapa murid berhambur
 	- Hobi
 		- Bermain game
 			do end(0)
+			=> END
 		- Mendengar musik
 			do end(1)
+			=> END
 		- Membaca
 			do end(2)
+			=> END
 		- Menulis
 			do end(3)
+			=> END
 	
 	- Kerja part-time
 		do end(4)

@@ -13,7 +13,7 @@ const ENDING_SCENE_PATHS: Dictionary = {
 }
 
 var username: String = "Budi"
-var hobby_choice: int = 0
+var hobby_choice: int = 4
 
 var relation: int = 0
 var active: int = 0

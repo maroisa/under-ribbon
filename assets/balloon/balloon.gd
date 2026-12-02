@@ -80,6 +80,12 @@ func _ready() -> void:
 
 	mutation_cooldown.timeout.connect(_on_mutation_cooldown_timeout)
 	add_child(mutation_cooldown)
+	
+	$Balloon/M2/HelperContainer/SkipButton.pressed.connect(func(): pass)
+	$Balloon/M2/HelperContainer/LogButton.pressed.connect(func(): pass)
+	$Balloon/M2/HelperContainer/PauseButton.toggled.connect(func(toggle_mode: bool):
+		get_tree().paused = toggle_mode)
+
 
 	if auto_start:
 		if not is_instance_valid(dialogue_resource):

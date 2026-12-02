@@ -22,7 +22,6 @@ do Transitioner.fade_only()
 Alya menaikkan alisnya sedikit, lalu mengangguk paham. "Begitu ya. Beberapa sepupuku juga suka bermain game kalau ada waktu luang. Kamu biasanya suka genre game yang seperti apa?"
 do Transitioner.fade_only()
 do play_text2()
-do end()
 => obrolan_singkat
 
 ~ musik
@@ -35,7 +34,6 @@ do Transitioner.fade_only()
 Alya merespon dengan anggukan halus. "Musik memang cara yang bagus untuk menjaga fokus atau sekadar rileks. Genre musik apa yang biasanya kamu dengarkan?"
 do Transitioner.fade_only()
 do play_text2()
-do end()
 => obrolan_singkat
 
 ~ membaca
@@ -48,7 +46,6 @@ do Transitioner.fade_only()
 Alya tampak tertarik, senyumnya terkembang sedikit lebih lebar. "Sama seperti yang kusebutkan saat perkenalan di kelas tadi. Boleh tahu jenis buku atau genre apa yang biasanya paling kamu suka?"
 do Transitioner.fade_only()
 do play_text2()
-do end()
 => obrolan_singkat
 
 ~ menulis
@@ -68,12 +65,12 @@ do add_relation(1)
 do Transitioner.fade_only()
 do change_bg(BG.CANTEEN_BLUR)
 do change_actor(BG.ACTOR_SMILING)
-do play_obrolan_singkat()
+do play_obrolansingkat()
 do Transitioner.fade_only()
 Alya merapikan tempat makan dan minumnya dengan rapi. 
 Alya: Terima kasih sudah mengajak ke kantin tadi. Jujur, di hari pertama seperti ini, lingkungan sekolah ini rasanya masih sangat asing buatku.
 do Transitioner.fade_only()
-do play_obrolan_singkat2()
+do play_obrolansingkat2()
 do Transitioner.fade_only()
 do change_actor(BG.ACTOR_BASE)
 Alya: Sepertinya jam istirahat sudah selesai. Kita sebaiknya kembali ke ruang kelas sebelum guru mata pelajaran berikutnya masuk.

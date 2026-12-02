@@ -84,7 +84,7 @@ func play_text_kerja() -> void:
 	$Label.text = ""
 	$Label.visible_characters = 0
 
-func play_obrolan_singkat():
+func play_obrolansingkat():
 	var text = "Obrolan singkat di meja kafe sekolah berjalan dengan tenang dan tertata. Meskipun ini adalah hari pertama dan kalian belum saling mengenal sebelumnya, sikap saling menghargai membuat rasa canggung perlahan mencair."
 	
 	$Label.text = ""
@@ -103,7 +103,7 @@ func play_obrolan_singkat():
 	$Label.text = ""
 	$Label.visible_characters = 0
 
-func play_obrolan_singkat2() -> void:
+func play_obrolansingkat2() -> void:
 	var text = "Kamu mengangguk pelan, menyetujui bahwa beradaptasi di sekolah baru memang membutuhkan waktu."
 	
 	$Label.text = ""
