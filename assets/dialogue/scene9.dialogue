@@ -6,6 +6,7 @@ Beberapa murid mulai merapikan tas dan berpamitan. Alya yang duduk di sebelahmu 
 
 
 - Langsung pulang
+	do add_reflective(1)
 	do Transitioner.fade_only()
 	do play_text(0)
 	do Transitioner.fade_only()
@@ -13,6 +14,9 @@ Beberapa murid mulai merapikan tas dan berpamitan. Alya yang duduk di sebelahmu 
 	Alya mendongak dari tasnya dan menghentikan aktivitasnya sejenak. Ia membalas senyumanmu dengan ramah dan menganggukkan kepala. Kamu mengangguk pelan membalas ucapannya, lalu melangkah keluar meninggalkan ruang kelas yang mulai sepi.
 
 - Tetap di kelas
+	do add_reflective(1)
+	do add_verbal(1)
+	do add_relation(1)
 	Kamu memilih untuk tetap duduk di bangkumu sejenak. 
 	do change_bg(BG.LOOKING_EVENING)
 	Kamu memilih untuk tetap duduk di bangkumu sejenak. Alya yang sedang mengancingkan tasnya menghentikan gerakannya sejenak, lalu menoleh padamu dengan senyuman hangat. Cahaya senja menyinari separuh wajahnya.
@@ -29,6 +33,9 @@ Beberapa murid mulai merapikan tas dan berpamitan. Alya yang duduk di sebelahmu 
 	do change_actor(null)
 
 - Jalan-jalan di lorong
+	do add_active(1)
+	do add_visual(1)
+	do add_relation(1)
 	do Transitioner.fade_only()
 	do play_text(1)
 	do change_bg(BG.CORRIDOR_EVENING)
@@ -39,6 +46,9 @@ Beberapa murid mulai merapikan tas dan berpamitan. Alya yang duduk di sebelahmu 
 	Alya mengangguk setuju sembari mengedarkan pandangannya ke sekeliling lorong. "Benar, koridor di sini luas dan tenang sekali kalau sore begini. Rasanya sangat nyaman untuk berjalan santai setelah seharian fokus belajar."
 	Saat melewati beberapa ruangan berpanel kaca di sepanjang koridor, hal apa yang ingin kamu lakukan?
 	- Jalan-jalan di dalam sekolah
+		do add_active(1)
+		do add_intuitive(1)
+		do add_relation(1)
 		do Transitioner.fade_only()
 		do change_bg(BG.EKSKUL)
 		do play_text(3)

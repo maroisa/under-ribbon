@@ -16,11 +16,14 @@ do change_bg(BG.LOOKING)
 Jantungmu berdegup sedikit lebih cepat ketika menyadari betapa dekatnya posisi duduk kalian, lalu tanpa sengaja gerakan tangannya terhenti dan ia mulai memalingkan wajahnya ke arahmu.
 
 - Palingkan Pandangan
+	do add_reflective(1)
 	do change_bg(BG.CLASS)
 	Dengan perasaan yang sedikit merasa malu, kamu secepat mungkin memalingkan pandangan ke arah lain demi menghindari pandangannya. Jantungmu berdegup sedikit lebih cepat, khawatir dia menyadari bahwa kamu baru saja memperhatikannya diam-diam
 	Gadis berambut panjang itu sempat melirikmu sekilas, lalu kembali menekuni buku catatan di atas mejanya tanpa mengucap sepatah kata pun.
 
 - Sapa Dia
+	do add_relation(2)
+	do add_active(1)
 	do change_bg(BG.SMILE)
 	Memberanikan diri, kamu membuang rasa gugup dan melontarkan sapaan ramah pada gadis berambut panjang di sebelahmu. 
 	Ketika [b]kamu menyapa dia, dia tersenyum melihatmu[/b] dengan kehangatan yang seketika mencairkan suasana canggung di antara kalian. Ia menghentikan kegiatannya merapikan alat tulis, lalu menoleh penuh ke arahmu.
@@ -31,6 +34,8 @@ Jantungmu berdegup sedikit lebih cepat ketika menyadari betapa dekatnya posisi d
 	do change_actor(null)
 
 - Diam Saja
+	do add_relation(1)
+	do add_reflective(1)
 	Kamu memilih untuk diam saja. Tanpa mampu berkata-kata, kamu terdiam terpesona olehnya, terpaku sejenak memandangi parasnya yang begitu anggun disiram cahaya pagi.
 	Ketika menyadari tatapanmu yang tak bergeming, dia melihatmu, membuat jantungmu berdegup kian kencang. Momen tenang itu terasa berlalu begitu cepat.
 	do change_bg(BG.SEARCING)

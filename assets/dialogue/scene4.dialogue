@@ -22,6 +22,7 @@ Suasana kelas yang semula tenang seketika berubah riuh. Beberapa murid berhambur
 	Alya menggeser sedikit kotak bekalnya ke arah tengah meja, memberikan isyarat ramah bahwa ia tidak keberatan berbagi denganamu.
 	
 	- Tolak
+		do add_reflective(1)
 		do change_bg(BG.CLASS_BLUR)
 		Kamu mengutarakan menolaknya secara halus dengan gestur tangan yang sopan.
 		do change_actor(BG.ACTOR_SMILING)
@@ -29,6 +30,8 @@ Suasana kelas yang semula tenang seketika berubah riuh. Beberapa murid berhambur
 		Alya mengangguk paham tanpa merasa tersinggung sama sekali.
 		
 	- Terima
+		do add_relation(1)
+		do add_intuitive(1)
 		do change_bg(BG.CLASS_BLUR)
 		Kamu menyunggingkan senyum tipis lalu mengangguk sopan. "Terima kasih banyak, Alya. Kalau begitu aku ambil satu ya."
 		do change_actor(BG.ACTOR_SMILING)
@@ -47,11 +50,14 @@ Suasana kelas yang semula tenang seketika berubah riuh. Beberapa murid berhambur
 	Aroma gurih gorengan hangat, aroma mi kuah, serta manisnya es teh seketika menyambutmu begitu tiba di area kantin. Suasananya cukup riuh dengan antrean murid-murid yang sibuk memesan makanan. Kamu berhasil menembus kerumunan, memesan segelas minuman dingin dan camilan hangat, lalu berbalik mengedarkan pandangan mencari tempat untuk menikmati waktu istirahatmu.
 	
 	- Duduk sendiri
+		do add_reflective(1)
+		do add_sensory(1)
 		Kamu melangkah menuju salah satu meja kosong di sudut kafetaria dan duduk di sana untuk menyantap jajananmu dengan tenang. Sambil menyeruput minuman dingin dan menikmati camilan hangat, kamu mengedarkan pandangan mengamati murid-murid lain di sekelilingmu.
 		Di sekitarmu, terlihat berbagai dinamika murid baru.
 		ada kelompok yang bertukar nomor ponsel, beberapa siswa senior yang lalu-lalang, hingga fasilitas kafetaria yang tertata modern. Menikmati momen istirahat ini secara mandiri memberimu ruang untuk bernapas dan mengamati situasi di hari pertama.
 
 	- Kembali ke kelas
+		do add_reflective(1)
 		do change_bg(BG.SMILING)
 		Kamu memutuskan untuk kembali ke kelas, Alya tersenyum menyapamu.
 		Kamu membalas senyuman Alya dengan anggukan sopan, lalu menarik kursi dan duduk di bangkumu. Tanpa membuang waktu, kamu membuka ritsleting tas dan mengeluarkan buku tulis beserta alat tulis, lalu menatanya dengan rapi di atas meja.
@@ -60,12 +66,16 @@ Suasana kelas yang semula tenang seketika berubah riuh. Beberapa murid berhambur
 		BEEP... BEEP... BEEP... [br]Suara bel elektronik bernada lembut bergema di seluruh penjuru koridor dan kafetaria. Semua murid mulai bergegas kembali ke ruang kelas masing-masing.[/br]
 		
 	- Melihat sekitar sekolah
+		do add_active(1)
+		do add_visual(1)
 		do change_bg(BG.CORRIDOR)
 		Setelah merapikan sisa makanan dan membuang wadah minuman ke tempat sampah pemilahan di sudut kafetaria, kamu memilih untuk melangkah santai menyusuri koridor ketimbang bergesa-gesa kembali. Langkah kakimu bergema pelan di sepanjang lorong sekolah yang perlahan berangsur sepi.
 		Deretan jendela kaca besar di sepanjang koridor membiarkan sinar matahari siang masuk, menciptakan garis-garis cahaya hangat di atas lantai granit. Di tengah perjalanan kembali ke kelas, perhatianmu teralih pada papan informasi digital dan beberapa piala kejuaraan yang terpajang rapi di dalam lemari kaca koridor utama.
 
 
 - Ajak Alya ke kantin
+	do add_relation(1)
+	do add_active(1)
 	Kamu menoleh ke arah Alya yang baru saja hendak merapikan barang-barangnya. "Alya, mau ke kantin bareng? Sekalian keliling sebentar buat lihat-lihat area sekolah," tawarmu dengan senyum ramah.
 	Alya sempat sedikit terkejut, namun senyum manis langsung mengembang di wajahnya. Ia mengangguk antusias lalu memasukkan kembali kotak bekalnya ke dalam tas. "Boleh banget! Aku juga belum terlalu tahu letak kantinnya, ayo!"
 	do change_bg(BG.CORRIDOR)
@@ -82,6 +92,8 @@ Suasana kelas yang semula tenang seketika berubah riuh. Beberapa murid berhambur
 	
 	do change_actor(null)
 	- Bayar punya Alya
+		do add_relation(1)
+		do add_verbal(1)
 		do change_bg(BG.CANTEEN2)
 		Kamu menyunggingkan senyum tipis lalu melambaikan tangan pelan. "Tidak usah, biar aku yang bayar kali ini. Anggap saja salam kenal di hari pertama sekolah."
 		do change_actor(BG.ACTOR_WORRIED)

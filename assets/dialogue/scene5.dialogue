@@ -1,6 +1,8 @@
 ~ start
 
 ~ kerja
+do add_active(1)
+do add_intuitive(1)
 do change_bg(BG.CANTEEN)
 Kamu meletakkan gelasmu lalu menjawab singkat. "Di luar jam sekolah, aku biasanya mengisi waktu dengan kerja part-time atau proyek sampingan. Mencoba belajar mandiri."
 do change_actor(BG.ACTOR_WORRIED)
@@ -11,6 +13,9 @@ do play_text_kerja()
 => obrolan_singkat
 
 ~ bermain
+do add_active(1)
+do add_intuitive(1)
+do add_visual(1)
 do play_text()
 do change_bg(BG.CANTEEN)
 do Transitioner.fade_only()
@@ -21,6 +26,9 @@ do end()
 => obrolan_singkat
 
 ~ musik
+do add_reflective(1)
+do add_sensory(1)
+do add_verbal(1)
 do play_text()
 do change_bg(BG.CANTEEN)
 do Transitioner.fade_only()
@@ -31,6 +39,9 @@ do end()
 => obrolan_singkat
 
 ~ membaca
+do add_reflective(1)
+do add_sensory(1)
+do add_visual(1)
 do play_text()
 do change_bg(BG.CANTEEN)
 do Transitioner.fade_only()
@@ -41,6 +52,9 @@ do end()
 => obrolan_singkat
 
 ~ menulis
+do add_active(1)
+do add_intuitive(1)
+do add_visual(1)
 do play_text()
 do change_bg(BG.CANTEEN)
 do Transitioner.fade_only()
@@ -50,6 +64,7 @@ do play_text2()
 => obrolan_singkat
 
 ~ obrolan_singkat
+do add_relation(1)
 do Transitioner.fade_only()
 do change_bg(BG.CANTEEN_BLUR)
 do change_actor(BG.ACTOR_SMILING)

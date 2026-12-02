@@ -27,6 +27,7 @@ GameManager="*uid://beg0y1gk7px1p"
 [dialogue_manager]
 
 runtime/balloon_path="res://assets/balloon/balloon.tscn"
+runtime/state_autoload_shortcuts=PackedStringArray("GameManager")
 
 [display]
 
@@ -58,3 +59,4 @@ locale/translations_pot_files=PackedStringArray("res://assets/dialogue/scene1.di
 
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true

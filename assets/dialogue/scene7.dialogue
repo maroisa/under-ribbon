@@ -5,6 +5,9 @@ Guru pengajar di depan kelas menepuk tangannya pelan untuk menarik perhatian sel
 do change_bg(BG.EXCITED)
 Mendengar pengumuman itu, Alya menoleh ke arahmu dengan senyum tipis yang sopan. "Sepertinya kita sekelompok. Mohon kerja samanya ya." Bagaimana caramu merespon dan memulai diskusi tugas kelompok ini dengannya?
 - Diskusi pembagian kelompok
+	do add_active(1)
+	do add_verbal(1)
+	do add_relation(1)
 	do change_bg(BG.CLASS)
 	Kamu membalas anggukannya dengan senyuman santun. Kamu menyampaikan bahwa kamu juga berharap dapat bekerja sama dengan baik, lalu mengusulkan untuk langsung membagi poin-poin materi agar pengerjaannya bisa berjalan lebih efisien. 
 	do change_bg(BG.EXCITED2)
@@ -13,6 +16,9 @@ Mendengar pengumuman itu, Alya menoleh ke arahmu dengan senyum tipis yang sopan.
 	Alya: Setuju. Langkah awal yang bagus. Mari kita bagi bagian pengerjaannya.
 
 - Baca detail instruksi tugas
+	do add_reflective(1)
+	do add_sensory(1)
+	do add_visual(1)
 	do change_bg(BG.CLASS)
 	Kamu mengangguk sopan pada Alya, menyetujui kerja sama tersebut. Kamu kemudian mengutarakan keinginan untuk membaca dan memahami detail instruksi pada lembar kerja terlebih dahulu agar tidak ada poin penting yang terlewat.
 	do change_bg(BG.CLASS_BLUR)
