@@ -1,11 +1,11 @@
 extends TextureRect
 
 const credits: Dictionary = {
-	"Dosen Pengampu": "Pak Febri",
-	"Project Manager": "Alfarani \"Ara\" Maera",
-	"Story Writer": "Alex \"Zuki\" Mulyawan (K3524)",
-	"Creative Director": "Wava \"Mok\" Al-Qudsy (K3524)",
-	"Game Developer": "Ahmad Roisul (K3524004)"
+	"Dosen Pengampu": "Febri Liantoni, S.ST., M.Kom",
+	"Art Director": "Alfarani Mayra Budiyona Putri (K3524042)",
+	"Narrative Designer": "Cristian Alex Mulyawan (K3524024)",
+	"Artist & Game Designer": "Wava Al Qudsi (K3524084)",
+	"Programmer": "Ahmad Roisul Ahsan (K3524004)"
 }
 
 var current_credit = 0
