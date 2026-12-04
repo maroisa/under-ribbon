@@ -1,7 +1,5 @@
 extends Node
 
-@onready var next_scene = preload("res://scenes/accumulation.tscn")
-
 var texts = [
 	"Kamu melangkah keluar menyusuri koridor dan melewati gerbang utama sekolah seorang diri di bawah naungan sinar senja. Tidak ada percakapan berkesan atau hubungan dekat yang terjalin dengan teman sebangkumu.",
 	"Bagi Alya maupun dirimu, hari pertama ini hanya berlalu sebagai formalitas murid baru yang saling menjaga jarak. Kamu menyampirkan tas di pundak dan melanjutkan perjalanan pulang menuju rumah secara mandiri.",
@@ -26,4 +24,4 @@ func _ready() -> void:
 		
 		await get_tree().create_timer(1).timeout
 	
-	Transitioner.fade_to(next_scene)
+	Transitioner.fade_to(load("res://scenes/accumulation.tscn"))

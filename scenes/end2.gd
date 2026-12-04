@@ -1,7 +1,5 @@
 extends Node
 
-@onready var next_scene = preload("res://scenes/accumulation.tscn")
-
 var dialogue = preload("res://assets/dialogue/end2.dialogue")
 
 var texts = [
@@ -42,4 +40,4 @@ func play_text(choice: int) -> void:
 	$Label.visible_characters = 0
 
 func end():
-	Transitioner.fade_to(next_scene)
+	Transitioner.fade_to(load("res://scenes/accumulation.tscn"))

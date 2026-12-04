@@ -1,7 +1,5 @@
 extends Node
 
-@onready var next_scene = preload("res://scenes/main_menu.tscn")
-
 var dialogue = preload("res://assets/dialogue/scene9.dialogue")
 
 var texts = [

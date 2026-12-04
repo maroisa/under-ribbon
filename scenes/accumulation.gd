@@ -1,6 +1,5 @@
 extends TextureRect
 
-@onready var main_menu: PackedScene = preload("res://scenes/main_menu.tscn")
 @onready var label: Label = %Label
 
 
@@ -10,7 +9,7 @@ func _ready() -> void:
 
 	$M/P/M/VB/Button.pressed.connect(func() -> void:
 		GameManager.reset_points()
-		Transitioner.fade_to(main_menu)
+		Transitioner.fade_to(load("res://scenes/credits.tscn"))
 	)
 
 

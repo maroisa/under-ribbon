@@ -1,7 +1,5 @@
 extends CanvasLayer
 
-@onready var next_scene = preload("res://scenes/scene4.tscn")
-
 var dialogue = preload("res://assets/dialogue/scene3.dialogue")
 
 signal on_submitted
@@ -31,4 +29,4 @@ func submit_modal(new_text: String):
 	on_submitted.emit()
 
 func end():
-	Transitioner.fade_to(next_scene)
+	Transitioner.fade_to(load("res://scenes/scene4.tscn"))

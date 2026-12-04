@@ -1,6 +1,5 @@
 extends Node
 
-@onready var next_scene = preload("res://scenes/scene6.tscn")
 
 const choice_text = [
 	"Kamu menceritakan bahwa kamu suka bermain video game di rumah untuk mengisi waktu luang.",
@@ -28,7 +27,7 @@ func _ready() -> void:
 	DialogueManager.show_dialogue_balloon(dialogue, choices[GameManager.hobby_choice])
 
 func end():
-	Transitioner.fade_to(next_scene)
+	Transitioner.fade_to(load("res://scenes/scene6.tscn"))
 
 
 func play_text() -> void:

@@ -1,9 +1,5 @@
 extends Node
 
-@onready var next_scene = preload("res://scenes/scene5.tscn")
-@onready var next_scene2 = preload("res://scenes/scene6.tscn")
-
-
 @onready var dialogue = preload("res://assets/dialogue/scene4.dialogue")
 
 func _ready() -> void:
@@ -13,7 +9,7 @@ func end(choice: int):
 	GameManager.hobby_choice = choice
 	
 	if choice == 5: 
-		Transitioner.fade_to(next_scene2)
+		Transitioner.fade_to(load("res://scenes/scene6.tscn"))
 		return
 	
-	Transitioner.fade_to(next_scene)
+	Transitioner.fade_to(load("res://scenes/scene5.tscn"))

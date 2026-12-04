@@ -1,7 +1,5 @@
 extends Node
 
-@onready var next_scene = preload("res://scenes/scene9.tscn")
-
 var texts = [
 	"BEEP... BEEP... BEEP... Belelektronik sekolah bergema panjang, menandakan seluruh rangkaian jam pelajaran di hari pertama resmi berakhir."
 ]
@@ -25,4 +23,4 @@ func _ready() -> void:
 		
 		await get_tree().create_timer(1).timeout
 	
-	Transitioner.fade_to(next_scene)
+	Transitioner.fade_to(load("res://scenes/scene9.tscn"))

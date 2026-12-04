@@ -1,7 +1,5 @@
 extends Control
 
-@onready var next_scene = preload("res://scenes/scene1.tscn")
-
 func _ready() -> void:
 	%MainTab.show()
 	%SettingsTab.hide()
@@ -21,7 +19,7 @@ func _ready() -> void:
 	
 	%MainTab/C/VB/StartButton.pressed.connect(func():
 		GameManager.reset_points()
-		Transitioner.fade_to(next_scene))
+		Transitioner.fade_to(load("res://scenes/scene1.tscn")))
 	
 	%SettingsTab/BackButton.pressed.connect(func():
 		%MainTab.show()
