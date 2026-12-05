@@ -1,9 +1,11 @@
 ~ start
+do AudioManager.play_bgm(AudioManager.BGM_DAY)
 do change_bg(BG.HALAMAN)
 Matahari bersinar terang menyiram halaman sekolah, mengiringi embusan angin pagi yang sejuk menyapu wajahmu. 
 
 Di sekelilingmu, riuh suara dan gelak tawa anak-anak lain terdengar begitu riang; mereka melangkah dengan wajah berbinar, penuh semangat menyambut hari pertama masuk sekolah. Kamu menghentikan langkah sejenak di depan gerbang utama, merapikan tali tas di pundakmu sembari mengamati kerumunan siswa yang berbondong-bondong masuk.
 
+do AudioManager.play_bgm(AudioManager.BGM_CLASS)
 do change_bg(BG.CLASS)
 Setelah melangkah masuk ke dalam ruang kelas dan menemukan sudut yang nyaman, kamu menarik kursi untuk duduk.
 
@@ -29,6 +31,7 @@ Jantungmu berdegup sedikit lebih cepat ketika menyadari betapa dekatnya posisi d
 	Ketika [b]kamu menyapa dia, dia tersenyum melihatmu[/b] dengan kehangatan yang seketika mencairkan suasana canggung di antara kalian. Ia menghentikan kegiatannya merapikan alat tulis, lalu menoleh penuh ke arahmu.
 	do change_bg(BG.CLASS_BLUR)
 	do change_actor(BG.ACTOR_HI)
+	do AudioManager.play_voice(AudioManager.VOICE_HAI)
 	Alya: "Hai juga! Aku Alya," jawabnya manis dengan binar mata yang ramah.
 	do change_bg(BG.LOOKING_BLUR)
 	do change_actor(null)

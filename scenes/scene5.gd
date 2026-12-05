@@ -21,6 +21,7 @@ const choices = [ "bermain", "musik", "membaca", "menulis", "kerja" ]
 var dialogue = preload("res://assets/dialogue/scene5.dialogue")
 
 func _ready() -> void:
+	AudioManager.play_bgm(AudioManager.BGM_CANTEEN)
 	$Label.text = ""
 	$Label.visible_characters = 0
 

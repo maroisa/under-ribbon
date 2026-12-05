@@ -31,6 +31,8 @@ var sensory: int = 0
 var visual: int = 0
 var verbal: int = 0
 var intuitive: int = 0
+var sequential: int = 0
+var global: int = 0
 
 var dialogue_log: Array[Dictionary] = []
 var _bbcode_regex: RegEx = RegEx.create_from_string("\\[/?[a-zA-Z0-9_= #]+\\]")
@@ -76,6 +78,12 @@ func add_verbal(amount: int) -> void:
 func add_intuitive(amount: int) -> void:
 	intuitive += amount
 
+func add_sequential(amount: int) -> void:
+	sequential += amount
+
+func add_global(amount: int) -> void:
+	global += amount
+
 func reset_points() -> void:
 	relation = 0
 	active = 0
@@ -84,6 +92,8 @@ func reset_points() -> void:
 	visual = 0
 	verbal = 0
 	intuitive = 0
+	sequential = 0
+	global = 0
 	clear_log()
 
 func can_unlock_6c() -> bool:
@@ -105,20 +115,24 @@ func get_accumulated_points() -> Dictionary:
 		"visual": visual,
 		"verbal": verbal,
 		"intuitive": intuitive,
+		"sequential": sequential,
+		"global": global,
 	}
 
 func get_total_score() -> int:
-	return relation + active + reflective + sensory + visual + verbal + intuitive
+	return relation + active + reflective + sensory + visual + verbal + intuitive + sequential + global
 
-## Menentukan kecenderungan karakteristik dominan pemain dari 3 pasangan dimensi:
-## - Processing : active vs reflective
-## - Perception : sensory vs intuitive
-## - Input      : visual vs verbal
+## Menentukan kecenderungan karakteristik dominan pemain dari 4 pasangan dimensi Felder-Silverman:
+## - Processing    : active vs reflective
+## - Perception    : sensory vs intuitive
+## - Input         : visual vs verbal
+## - Understanding : sequential vs global
 func get_dominant_traits() -> Dictionary:
 	return {
 		"processing": "active" if active > reflective else ("reflective" if reflective > active else "balanced"),
 		"perception": "sensory" if sensory > intuitive else ("intuitive" if intuitive > sensory else "balanced"),
 		"input": "visual" if visual > verbal else ("verbal" if verbal > visual else "balanced"),
+		"understanding": "sequential" if sequential > global else ("global" if global > sequential else "balanced"),
 	}
 
 ## Menentukan target ending berdasarkan akumulasi poin relation sesuai Sheet 1:

@@ -23,23 +23,28 @@ func build_accumulation_text() -> String:
 		"Ending Tercapai: %s" % get_ending_title(ending),
 		"",
 		"Rincian Poin:",
-		"• Relation   : %d poin" % GameManager.relation,
-		"• Processing : Active (%d)  |  Reflective (%d)  -> Dominan: %s" % [
+		"• Relation      : %d poin" % GameManager.relation,
+		"• Processing    : Active (%d)  |  Reflective (%d)  -> Dominan: %s" % [
 			GameManager.active,
 			GameManager.reflective,
 			format_trait_label(traits["processing"]),
 		],
-		"• Perception : Sensory (%d)  |  Intuitive (%d)   -> Dominan: %s" % [
+		"• Perception    : Sensory (%d) |  Intuitive (%d)   -> Dominan: %s" % [
 			GameManager.sensory,
 			GameManager.intuitive,
 			format_trait_label(traits["perception"]),
 		],
-		"• Input      : Visual (%d)   |  Verbal (%d)      -> Dominan: %s" % [
+		"• Input         : Visual (%d)  |  Verbal (%d)      -> Dominan: %s" % [
 			GameManager.visual,
 			GameManager.verbal,
 			format_trait_label(traits["input"]),
 		],
-		"• Total Poin : %d poin" % total_score,
+		"• Understanding : Sequential (%d) | Global (%d)   -> Dominan: %s" % [
+			GameManager.sequential,
+			GameManager.global,
+			format_trait_label(traits["understanding"]),
+		],
+		"• Total Poin    : %d poin" % total_score,
 		"",
 		"Kesimpulan:",
 		"%s %s" % [get_ending_conclusion(ending), build_trait_conclusion(traits)],
@@ -96,10 +101,20 @@ func build_trait_conclusion(traits: Dictionary) -> String:
 		_:
 			input_desc = "nyaman baik dalam mengamati secara visual maupun berkomunikasi langsung"
 
-	return "Dari pilihan tindakanmu, kamu menunjukkan karakter yang %s, %s, serta %s." % [
+	var understanding_desc: String
+	match traits["understanding"]:
+		"sequential":
+			understanding_desc = "memahami materi secara runtut dan langkah demi langkah (Sequential)"
+		"global":
+			understanding_desc = "memahami informasi melalui gambaran besar dan keterkaitan konsep secara menyeluruh (Global)"
+		_:
+			understanding_desc = "seimbang antara belajar terstruktur secara bertahap maupun melihat gambaran besar"
+
+	return "Dari pilihan tindakanmu, kamu menunjukkan karakter yang %s, %s, %s, serta %s." % [
 		processing_desc,
 		perception_desc,
 		input_desc,
+		understanding_desc,
 	]
 
 

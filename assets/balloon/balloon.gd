@@ -209,6 +209,7 @@ func apply_dialogue_line() -> void:
 
 ## Go to the next line
 func next(next_id: String) -> void:
+	AudioManager.stop_voice()
 	dialogue_line = await dialogue_resource.get_next_dialogue_line(next_id, temporary_game_states)
 
 
@@ -230,6 +231,7 @@ func _on_mutated(mutation: Dictionary) -> void:
 
 func _exit_tree() -> void:
 	GameManager.is_skipping = false
+	AudioManager.stop_voice()
 
 
 func _on_balloon_gui_input(event: InputEvent) -> void:
@@ -241,6 +243,7 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 		var clicked: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed()
 		if clicked or event.is_action_pressed(skip_action) or event.is_action_pressed(next_action):
 			get_viewport().set_input_as_handled()
+			AudioManager.play_click()
 			_stop_skip()
 			return
 
@@ -250,6 +253,7 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 		var skip_button_was_pressed: bool = event.is_action_pressed(skip_action)
 		if mouse_was_clicked or skip_button_was_pressed:
 			get_viewport().set_input_as_handled()
+			AudioManager.play_click()
 			dialogue_label.skip_typing()
 			return
 
@@ -260,8 +264,10 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
+		AudioManager.play_click()
 		next(dialogue_line.next_id)
 	elif event.is_action_pressed(next_action) and get_viewport().gui_get_focus_owner() == balloon:
+		AudioManager.play_click()
 		next(dialogue_line.next_id)
 
 
@@ -276,6 +282,7 @@ func _setup_log_ui() -> void:
 	log_container.mouse_filter = Control.MOUSE_FILTER_STOP
 	log_container.gui_input.connect(func(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
+			AudioManager.play_click()
 			$AnimationPlayer.play("log_hide")
 			get_viewport().set_input_as_handled()
 	)

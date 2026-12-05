@@ -28,6 +28,7 @@ Beberapa murid mulai merapikan tas dan berpamitan. Alya yang duduk di sebelahmu 
 	do change_bg(BG.CLASS_EVENING)
 	do change_actor(BG.ACTOR_SEC)
 	do Transitioner.fade_only()
+	do AudioManager.play_voice(AudioManager.VOICE_EHEHEH)
 	Alya: Terima kasih.
 	Alya mengulas senyum tulus, merasa dihargai.
 	do change_actor(null)
@@ -56,6 +57,7 @@ Beberapa murid mulai merapikan tas dan berpamitan. Alya yang duduk di sebelahmu 
 		Alya mengamati deretan logo klub yang terpajang rapi di layar digital.
 		do change_bg(BG.CORRIDOR_EVENING)
 		do change_actor(BG.ACTOR_NANI)
+		do AudioManager.play_voice(AudioManager.VOICE_WAAAHH)
 		Alya: Pilihannya banyak sekali dan semuanya terlihat dikelola dengan profesional.
 		komentar Alya sembari mengusap layar untuk melihat rincian kegiatan. 
 		Alya: Aku masih mempertimbangkan beberapa klub akademik dan literasi. Kalau kamu sendiri bagaimana?
@@ -74,6 +76,7 @@ Beberapa murid mulai merapikan tas dan berpamitan. Alya yang duduk di sebelahmu 
 		Alya ikut menoleh ke dalam ruangan perpustakaan yang diterangi lampu temaram hangat. Matanya berbinar penuh ketertarikan.
 		do change_bg(BG.LIBRARY2)
 		do change_actor(BG.ACTOR_SEC)
+		do AudioManager.play_voice(AudioManager.VOICE_WAAAHH)
 		Alya: Wah, tempatnya luas sekali.
 		Alya: Suasanya sepertinya sangat mendukung untuk membaca atau menyelesaikan tugas dengan tenang. Suatu saat kita harus mencoba belajar di sana.
 		
