@@ -1,0 +1,91 @@
+~ start
+do change_bg(BG.CLASS_EVENING)
+
+Sinar matahari senja berwarna jingga keemasan mulai menerobos masuk melalui jendela kaca kelas, membiaskan cahaya hangat di atas meja-meja yang rapi.
+Beberapa murid mulai merapikan tas dan berpamitan. Angger yang duduk di sebelahmu juga tampak memasukkan buku catatan dan tabletnya ke dalam tas dengan tenang.
+
+
+- Langsung pulang
+	do add_reflective(1)
+	do Transitioner.fade_only()
+	do play_text(0)
+	do Transitioner.fade_only()
+	do change_bg(BG.SMILE_EVENING)
+	Angger mendongak dari tasnya dan menghentikan aktivitasnya sejenak. Ia membalas senyumanmu dengan ramah dan menganggukkan kepala. Kamu mengangguk pelan membalas ucapannya, lalu melangkah keluar meninggalkan ruang kelas yang mulai sepi.
+
+- Tetap di kelas
+	do add_reflective(1)
+	do add_verbal(1)
+	do add_relation(1)
+	Kamu memilih untuk tetap duduk di bangkumu sejenak. 
+	do change_bg(BG.LOOKING_EVENING)
+	Kamu memilih untuk tetap duduk di bangkumu sejenak. Angger yang sedang mengancingkan tasnya menghentikan gerakannya sejenak, lalu menoleh padamu dengan senyuman hangat. Cahaya senja menyinari separuh wajahnya.
+	Kamu merespon dengan mengutarakan kesan positifmu terhadap suasana sekolah ini, lalu menanyakan bagaimana kesannya mengenai tugas kelompok yang baru saja kalian kerjakan bersama.
+	do change_bg(BG.WAVING_HAIR)
+	Angger tersenyum kecil sembari menyelipkan helai rambut ke belakang telinganya.
+	do Transitioner.fade_only()
+	do play_text(2)
+	do change_bg(BG.CLASS_EVENING)
+	do change_actor(BG.ACTOR_SEC)
+	do Transitioner.fade_only()
+	do AudioManager.play_voice(AudioManager.VOICE_EHEHEH)
+	Angger: Terima kasih.
+	Angger mengulas senyum tulus, merasa dihargai.
+	do change_actor(null)
+
+- Jalan-jalan di lorong
+	do add_active(1)
+	do add_visual(1)
+	do add_relation(1)
+	do Transitioner.fade_only()
+	do play_text(1)
+	do change_bg(BG.CORRIDOR_EVENING)
+	do Transitioner.fade_only()
+	Lantai granit lorong sekolah memantulkan warna jingga keemasan dari langit senja di luar jendela besar. Suasana koridor yang tadinya ramai kini perlahan mulai melengang.
+	Sambil melangkah santai, kamu menceritakan kekagumanmu terhadap arsitektur serta suasana koridor sekolah yang terasa tenang di sore hari.
+	do change_bg(BG.LOOKUP)
+	Angger mengangguk setuju sembari mengedarkan pandangannya ke sekeliling lorong. "Benar, koridor di sini luas dan tenang sekali kalau sore begini. Rasanya sangat nyaman untuk berjalan santai setelah seharian fokus belajar."
+	Saat melewati beberapa ruangan berpanel kaca di sepanjang koridor, hal apa yang ingin kamu lakukan?
+	- Jalan-jalan di dalam sekolah
+		do add_active(1)
+		do add_intuitive(1)
+		do add_relation(1)
+		do Transitioner.fade_only()
+		do change_bg(BG.EKSKUL)
+		do play_text(3)
+		do Transitioner.fade_only()
+		Angger mengamati deretan logo klub yang terpajang rapi di layar digital.
+		do change_bg(BG.CORRIDOR_EVENING)
+		do change_actor(BG.ACTOR_NANI)
+		do AudioManager.play_voice(AudioManager.VOICE_WAAAHH)
+		Angger: Pilihannya banyak sekali dan semuanya terlihat dikelola dengan profesional.
+		komentar Angger sembari mengusap layar untuk melihat rincian kegiatan. 
+		Angger: Aku masih mempertimbangkan beberapa klub akademik dan literasi. Kalau kamu sendiri bagaimana?
+		do Transitioner.fade_only()
+		do change_actor(null)
+		do play_text(4)
+		do Transitioner.fade_only()
+		do change_bg(BG.LOOKUP2)
+		Angger mengangguk-angguk paham, menyimak tanggapanmu dengan penuh rasa hormat. "Penjelasan yang sangat masuk akal. Terima kasih sudut pandangnya."
+
+	- Jalan-jalan di luar sekolah
+		do Transitioner.fade_only()
+		do change_bg(BG.LIBRARY3)
+		do play_text(5)
+		do Transitioner.fade_only()
+		Angger ikut menoleh ke dalam ruangan perpustakaan yang diterangi lampu temaram hangat. Matanya berbinar penuh ketertarikan.
+		do change_bg(BG.LIBRARY2)
+		do change_actor(BG.ACTOR_SEC)
+		do AudioManager.play_voice(AudioManager.VOICE_WAAAHH)
+		Angger: Wah, tempatnya luas sekali.
+		Angger: Suasanya sepertinya sangat mendukung untuk membaca atau menyelesaikan tugas dengan tenang. Suatu saat kita harus mencoba belajar di sana.
+		
+		do Transitioner.fade_only()
+		do change_actor(null)
+		do change_bg(BG.LIBRARY)
+		do play_text(6)
+		do Transitioner.fade_only()
+		Angger tersenyum hangat, mengapresiasi kesamaan pandangan di antara kalian mengenai suasana belajar yang ideal.
+
+do end()
+=> END

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://0wmmdrnkynk0"
+path="res://.godot/imported/end2.dialogue-df9ae88ffa3e2612a6280d32cd9a5bbd.tres"
+
+[deps]
+
+source_file="res://assets/dialogue_boy/end2.dialogue"
+dest_files=["res://.godot/imported/end2.dialogue-df9ae88ffa3e2612a6280d32cd9a5bbd.tres"]
+
+[params]
+
+defaults=true

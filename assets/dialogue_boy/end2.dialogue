@@ -1,0 +1,23 @@
+~ start
+do change_bg(BG.CORRIDOR_EVENING)
+
+Setelah merapikan perlengkapan masing-masing, kamu melangkah keluar kelas beriringan bersama Alya. kalian berdua berjalan santai menyusuri koridor berlantai granit yang diterangi paparan cahaya senja jingga keemasan
+Obrolan ringan tentang kesan hari pertama sekolah mengalir secara alami dan menyenangkan hingga kalian tiba di area gerbang utama sekolah.
+
+do Transitioner.fade_only()
+do play_text(0)
+do change_bg(BG.LOOKUP)
+do Transitioner.fade_only()
+
+Obrolan ringan tentang kesan hari pertama sekolah mengalir secara alami dan menyenangkan hingga kalian tiba di area gerbang utama sekolah.
+
+do Transitioner.fade_only()
+do play_text(1)
+do change_bg(BG.YARD)
+do Transitioner.fade_only()
+
+
+Kalian pun berpisah di depan gerbang dengan kesan pertemanan baru yang baik dan saling menghormati.
+
+do end()
+=> END

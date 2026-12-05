@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://ckwvpm6hla50"
+path="res://.godot/imported/scene5.dialogue-970ef65e2900ba08cee971b50704c919.tres"
+
+[deps]
+
+source_file="res://assets/dialogue_boy/scene5.dialogue"
+dest_files=["res://.godot/imported/scene5.dialogue-970ef65e2900ba08cee971b50704c919.tres"]
+
+[params]
+
+defaults=true

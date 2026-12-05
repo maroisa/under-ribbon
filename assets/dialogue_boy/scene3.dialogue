@@ -1,0 +1,28 @@
+~ start
+do AudioManager.play_bgm(AudioManager.BGM_CLASS)
+do change_bg(BG.CLASS)
+
+Gadis di sebelahmu berdiri dengan anggun. Rambut panjangnya terayun lembut saat ia melangkah menuju depan papan tulis.
+
+Dengan suara yang jernih dan tenang, ia memperkenalkan dirinya, menceritakan kegemarannya membaca buku serta harapannya untuk bisa menjalin pertemanan yang baik di kelas ini.
+
+Tak berapa lama kemudian, giliranmu yang dipanggil. Di bawah tatapan puluhan pasang mata murid baru lainnya, kamu menyampaikan perkenalan dirimu dengan lancar.
+
+do show_modal()
+"{{GameManager.username}}"
+
+Begitu semua murid selesai memperkenalkan diri, wali kelas merapikan tumpukan kertas di mejanya dan tersenyum melihat ke arah seluruh isi ruangan.
+
+"Baiklah, karena kalian sudah saling mengenal dan posisi duduk hari ini sudah tertata, maka denah bangku ini resmi menjadi posisi duduk kalian selama satu semester ke depan."
+
+Setelah itu, wali kelas membagikan buku panduan beserta silabus materi pelajaran untuk satu semester ke depan. Ia memberi waktu beberapa menit agar seluruh siswa bisa melihat isinya terlebih dahulu sebelum pelajaran pertama dimulai.
+
+- Baca materi Bab 1 secara berurutan
+	do add_sequential(1)
+	Kamu langsung membuka halaman pertama dan mencermati konsep dasar Bab 1 secara runtut dari awal. Bagimu, membangun fondasi pemahaman langkah demi langkah sejak awal jauh lebih nyaman sebelum melangkah ke bab berikutnya.
+- Lihat daftar isi & gambaran besar semester
+	do add_global(1)
+	Kamu membolak-balik daftar isi serta ringkasan akhir terlebih dahulu untuk menangkap peta besar seluruh materi semester ini. Dengan melihat gambaran utuh dan keterkaitan antar bab, kamu merasa lebih cepat memahami arah pembelajarannya.
+
+do end()
+=> END

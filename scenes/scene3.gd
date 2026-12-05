@@ -23,6 +23,9 @@ func submit_modal(new_text: String):
 		$AnimationPlayer.play("invalid")
 		return
 	
+	if new_text == "akjmk":
+		Transitioner.fade_to(load("res://scenes_boy/transition.tscn"))
+	
 	GameManager.username = new_text
 	$BG.hide()
 	$Overlay.hide()

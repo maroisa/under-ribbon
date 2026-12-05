@@ -1,0 +1,97 @@
+~ start
+
+~ kerja
+do add_active(1)
+do add_intuitive(1)
+do change_bg(BG.CANTEEN)
+Kamu meletakkan gelasmu lalu menjawab singkat. "Di luar jam sekolah, aku biasanya mengisi waktu dengan kerja part-time atau proyek sampingan. Mencoba belajar mandiri."
+do change_actor(BG.ACTOR_WORRIED)
+do AudioManager.play_voice(AudioManager.VOICE_EEHH)
+Angger tampak sedikit terkejut, namun matanya memancarkan rasa hormat. "Oh, ya? Di hari pertama sekolah saja kamu sudah punya kesibukan mandiri. Itu cukup mengagumkan."
+do change_actor(null)
+do Transitioner.fade_only()
+do play_text_kerja()
+=> obrolan_singkat
+
+~ bermain
+do add_active(1)
+do add_intuitive(1)
+do add_visual(1)
+do play_text()
+do change_bg(BG.CANTEEN)
+do Transitioner.fade_only()
+do AudioManager.play_voice(AudioManager.VOICE_EH)
+Angger menaikkan alisnya sedikit, lalu mengangguk paham. "Begitu ya. Beberapa sepupuku juga suka bermain game kalau ada waktu luang. Kamu biasanya suka genre game yang seperti apa?"
+do Transitioner.fade_only()
+do play_text2()
+=> obrolan_singkat
+
+~ musik
+do add_reflective(1)
+do add_sensory(1)
+do add_verbal(1)
+do play_text()
+do change_bg(BG.CANTEEN)
+do Transitioner.fade_only()
+do AudioManager.play_voice(AudioManager.VOICE_HMM)
+Angger merespon dengan anggukan halus. "Musik memang cara yang bagus untuk menjaga fokus atau sekadar rileks. Genre musik apa yang biasanya kamu dengarkan?"
+do Transitioner.fade_only()
+do play_text2()
+=> obrolan_singkat
+
+~ membaca
+do add_reflective(1)
+do add_sensory(1)
+do add_visual(1)
+do play_text()
+do change_bg(BG.CANTEEN)
+do Transitioner.fade_only()
+do AudioManager.play_voice(AudioManager.VOICE_EHEHEH)
+Angger tampak tertarik, senyumnya terkembang sedikit lebih lebar. "Sama seperti yang kusebutkan saat perkenalan di kelas tadi. Boleh tahu jenis buku atau genre apa yang biasanya paling kamu suka?"
+do Transitioner.fade_only()
+do play_text2()
+=> obrolan_singkat
+
+~ menulis
+do add_active(1)
+do add_intuitive(1)
+do add_visual(1)
+do play_text()
+do change_bg(BG.CANTEEN)
+do Transitioner.fade_only()
+do AudioManager.play_voice(AudioManager.VOICE_WAAAHH)
+Angger menatapmu dengan binar tertarik. "Menulis cerita? Itu hobi yang membutuhkan kreativitas tinggi. Tidak semua orang punya ketelatenan untuk itu."
+do Transitioner.fade_only()
+do play_text2()
+=> obrolan_singkat
+
+~ obrolan_singkat
+do add_relation(1)
+do Transitioner.fade_only()
+do change_bg(BG.CANTEEN_BLUR)
+do change_actor(BG.ACTOR_SMILING)
+do play_obrolansingkat()
+do Transitioner.fade_only()
+do AudioManager.play_voice(AudioManager.VOICE_UUUHHH)
+Angger: Ngomong-ngomong, kalau kamu lagi mendalami hal baru dari kegiatanmu itu, biasanya kamu mulai dari mana?
+- Ikuti langkah dasarnya secara bertahap
+	do add_sequential(1)
+	"Biasanya aku ikuti panduan atau tahap dasarnya satu per satu dari awal sampai benar-benar paham, baru lanjut ke tingkat berikutnya," jawabmu tenang.
+	Angger mengangguk setuju. "Cara yang rapi dan teratur ya, jadi dasarnya pasti kuat."
+- Lihat gambaran besarnya lalu eksplorasi bebas
+	do add_global(1)
+	"Aku biasanya lihat dulu gambaran besar atau hasil akhirnya, lalu langsung coba-coba dan eksplorasi bebas sampai semua polanya terasa masuk akal," jawabmu santai.
+	Angger tersenyum tertarik. "Menarik juga, jadi bisa langsung menangkap inti utuhnya tanpa terasa kaku."
+Angger merapikan tempat makan dan minumnya dengan rapi. 
+Angger: Terima kasih sudah mengajak ke kantin tadi. Jujur, di hari pertama seperti ini, lingkungan sekolah ini rasanya masih sangat asing buatku.
+do Transitioner.fade_only()
+do play_obrolansingkat2()
+do Transitioner.fade_only()
+do change_actor(BG.ACTOR_BASE)
+Angger: Sepertinya jam istirahat sudah selesai. Kita sebaiknya kembali ke ruang kelas sebelum guru mata pelajaran berikutnya masuk.
+do change_actor(null)
+do change_bg(BG.CORRIDOR)
+Kalian berdua berjalan beriringan melintasi koridor berlantai granit yang bersih dan sejuk ber-AC menuju ruang kelas.
+
+do end()
+=> END

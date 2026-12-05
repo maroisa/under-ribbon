@@ -1,0 +1,175 @@
+~ start
+do AudioManager.play_bgm(AudioManager.BGM_CLASS)
+do change_bg(BG.CLASS)
+Dua jam pelajaran pertama berlalu tanpa terasa. Bunyi nyaring bel sekolah kembali bergema di seluruh sudut koridor, menandakan jam istirahat pertama resmi dimulai. 
+
+Suasana kelas yang semula tenang seketika berubah riuh. Beberapa murid berhamburan keluar menuju kantin, sementara yang lain berkumpul di sudut ruangan untuk mengobrol.
+
+- Diam di kelas
+	do change_bg(BG.LOOKING)
+	
+	Kamu memilih untuk diam di bangku mu. Di tengah keriuhan teman-teman sekelas yang berbondong-bondong keluar ruangan menuju kantin, kamu menyandarkan punggung ke kursi dan menikmati suasana kelas yang perlahan berangsur tenang.
+	Angger yang melihatmu tetap bertahan di tempat duduk ikut mengurungkan niat untuk beranjak. Ia mengeluarkan sebuah kotak bekal kecil dari dalam tasnya, lalu menoleh padamu dengan senyum hangat.
+	
+	do change_bg(BG.CLASS_BLUR)
+	do change_actor(BG.ACTOR_BASE)
+	
+	do AudioManager.play_voice(AudioManager.VOICE_EH)
+	Angger: Kamu tidak ke kantin?
+	Angger: Untung saja ada kamu di sini, jadi aku tidak merasa sendirian di dalam kelas.
+	
+	do change_bg(BG.CLASS)
+	do change_actor(null)
+	
+	Angger menggeser sedikit kotak bekalnya ke arah tengah meja, memberikan isyarat ramah bahwa ia tidak keberatan berbagi denganamu.
+	
+	- Tolak
+		do add_reflective(1)
+		do change_bg(BG.CLASS_BLUR)
+		Kamu mengutarakan menolaknya secara halus dengan gestur tangan yang sopan.
+		do change_actor(BG.ACTOR_SMILING)
+		do AudioManager.play_voice(AudioManager.VOICE_HMM)
+		Angger: Oh begitu, tidak apa-apa. 
+		Angger mengangguk paham tanpa merasa tersinggung sama sekali.
+		
+	- Terima
+		do add_relation(1)
+		do add_intuitive(1)
+		do change_bg(BG.CLASS_BLUR)
+		Kamu menyunggingkan senyum tipis lalu mengangguk sopan. "Terima kasih banyak, Angger. Kalau begitu aku ambil satu ya."
+		do change_actor(BG.ACTOR_SMILING)
+		Kamu mengambil sepotong roti lapis dengan cermat. Angger mengulas senyum ramah, merasa lega karena tawarannya diterima dengan baik.
+		do change_actor(BG.ACTOR_SEC)
+		do AudioManager.play_voice(AudioManager.VOICE_EHEHEH)
+		"Sama-sama," balas Angger santun. "Bekal ini disiapkan dari rumah tadi pagi, semoga cocok di selera kamu."
+		do change_actor(null)
+		Kalian berdua menikmati makanan masing-masing di tengah ruangan kelas ber-AC yang tenang, sesekali bertukar komentar singkat mengenai kesan pertama tentang sekolah ini tanpa terkesan terlalu mencampuri urusan pribadi.
+
+	do change_actor(null)
+	do change_bg(BG.CLASS)
+	Sambil menunggu sisa waktu istirahat di kelas yang tenang, kamu membuka kembali buku catatan dari dua jam pelajaran pertama tadi.
+	- Susun catatan urut per langkah
+		do add_sequential(1)
+		Kamu merapikan kembali poin-poin catatan dari awal sampai akhir sesuai urutan penjelasan guru tadi agar setiap langkah materinya tercatat rapi dan tidak ada yang terlewat.
+	- Tarik rangkuman inti & keterkaitannya
+		do add_global(1)
+		Kamu meringkas gagasan besar dari pelajaran tadi ke dalam beberapa garis besar utama, lalu menghubungkannya dengan pengetahuan yang sudah kamu pahami sebelumnya.
+	BEEP... BEEP... BEEP... [br]Bel elektronik sekolah bergema halus di dalam kelas, menandakan durasi jam istirahat pertama telah usai. Pintu ruang kelas kembali terbuka dan satu per satu murid mulai berdatangan dari luar.[/br]
+	"Waktunya masuk pelajaran berikutnya," Angger merapikan kembali kotak bekalnya sembari mengeluarkan buku catatan baru dari tasnya. Kamu mengangguk setuju dan mulai menyiapkan alat tulismu di atas meja.
+
+
+- Pergi ke kantin sendiri
+	do AudioManager.play_bgm(AudioManager.BGM_CANTEEN)
+	do change_bg(BG.CANTEEN)
+	Kamu beranjak dari tempat dudukmu untuk pergi ke kantin sendiri. Di sepanjang koridor, murid-murid berhamburan mengisi setiap sudut sekolah. Tanpa beban harus menjaga obrolan dengan orang lain, kamu melangkah santai menikmati kebebasan dan suasana baru di hari pertama ini.
+	Karena gedung sekolah baru ini cukup luas dan ini adalah hari pertamamu berkeliling sendiri, bagaimana caramu mengingat tata letak areanya?
+	- Hafalkan rute satu per satu
+		do add_sequential(1)
+		Kamu fokus mengingat jalur spesifik dari ruang kelas menuju tangga terdekat dan area kantin secara bertahap agar langkahmu terarah dan tidak tersesat saat kembali nanti.
+	- Pahami denah gedung secara keseluruhan
+		do add_global(1)
+		Kamu mengamati papan petunjuk dan membayangkan peta besar posisi tiap blok ruangan sekaligus agar langsung memahami orientasi keseluruhan gedung sekolah.
+	Aroma gurih gorengan hangat, aroma mi kuah, serta manisnya es teh seketika menyambutmu begitu tiba di area kantin. Suasananya cukup riuh dengan antrean murid-murid yang sibuk memesan makanan. Kamu berhasil menembus kerumunan, memesan segelas minuman dingin dan camilan hangat, lalu berbalik mengedarkan pandangan mencari tempat untuk menikmati waktu istirahatmu.
+	
+	- Duduk sendiri
+		do add_reflective(1)
+		do add_sensory(1)
+		Kamu melangkah menuju salah satu meja kosong di sudut kafetaria dan duduk di sana untuk menyantap jajananmu dengan tenang. Sambil menyeruput minuman dingin dan menikmati camilan hangat, kamu mengedarkan pandangan mengamati murid-murid lain di sekelilingmu.
+		Di sekitarmu, terlihat berbagai dinamika murid baru.
+		ada kelompok yang bertukar nomor ponsel, beberapa siswa senior yang lalu-lalang, hingga fasilitas kafetaria yang tertata modern. Menikmati momen istirahat ini secara mandiri memberimu ruang untuk bernapas dan mengamati situasi di hari pertama.
+
+	- Kembali ke kelas
+		do add_reflective(1)
+		do AudioManager.play_bgm(AudioManager.BGM_CLASS)
+		do change_bg(BG.SMILING)
+		do AudioManager.play_voice(AudioManager.VOICE_HALLO)
+		Kamu memutuskan untuk kembali ke kelas, Angger tersenyum menyapamu.
+		Kamu membalas senyuman Angger dengan anggukan sopan, lalu menarik kursi dan duduk di bangkumu. Tanpa membuang waktu, kamu membuka ritsleting tas dan mengeluarkan buku tulis beserta alat tulis, lalu menatanya dengan rapi di atas meja.
+		Tak lama kemudian, jam istirahat berakhir dan persiapan pelajaran berikutnya dimulai.
+		do change_bg(BG.CLASS)
+		BEEP... BEEP... BEEP... [br]Suara bel elektronik bernada lembut bergema di seluruh penjuru koridor dan kafetaria. Semua murid mulai bergegas kembali ke ruang kelas masing-masing.[/br]
+		
+	- Melihat sekitar sekolah
+		do add_active(1)
+		do add_visual(1)
+		do AudioManager.play_bgm(AudioManager.BGM_DAY)
+		do change_bg(BG.CORRIDOR)
+		Setelah merapikan sisa makanan dan membuang wadah minuman ke tempat sampah pemilahan di sudut kafetaria, kamu memilih untuk melangkah santai menyusuri koridor ketimbang bergesa-gesa kembali. Langkah kakimu bergema pelan di sepanjang lorong sekolah yang perlahan berangsur sepi.
+		Deretan jendela kaca besar di sepanjang koridor membiarkan sinar matahari siang masuk, menciptakan garis-garis cahaya hangat di atas lantai granit. Di tengah perjalanan kembali ke kelas, perhatianmu teralih pada papan informasi digital dan beberapa piala kejuaraan yang terpajang rapi di dalam lemari kaca koridor utama.
+
+
+- Ajak Angger ke kantin
+	do add_relation(1)
+	do add_active(1)
+	Kamu menoleh ke arah Angger yang baru saja hendak merapikan barang-barangnya. "Angger, mau ke kantin bareng? Sekalian keliling sebentar buat lihat-lihat area sekolah," tawarmu dengan senyum ramah.
+	do AudioManager.play_voice(AudioManager.VOICE_OKEE)
+	Angger sempat sedikit terkejut, namun senyum manis langsung mengembang di wajahnya. Ia mengangguk antusias lalu memasukkan kembali kotak bekalnya ke dalam tas. "Boleh banget! Aku juga belum terlalu tahu letak kantinnya, ayo!"
+	do change_bg(BG.CORRIDOR)
+	Kalian berdua berjalan keluar kelas, menyusuri koridor sekolah yang dipenuhi lalu-lalang murid lain. Aroma gurih makanan hangat dari arah kantin mulai tercium begitu kalian mendekati area utama. Suasana kantin cukup ramai, tetapi antusiasme hari pertama sekolah membuat suasana terasa hidup.
+	do AudioManager.play_bgm(AudioManager.BGM_CANTEEN)
+	do change_bg(BG.CANTEEN)
+	do AudioManager.play_voice(AudioManager.VOICE_WAAAHH)
+	Angger mengedarkan pandangan ke sekeliling rak makanan dengan mata berbinar. "Wah, ramai juga ya. Kira-kira menu apa yang enak di sini?"
+	"Bagaimana kalau kita coba jajanan yang ramai diantre di stan sebelah sana? Kelihatannya enak," tawarmu sambil menunjuk ke salah satu stan makanan favorit di kantin.
+	do change_actor(BG.ACTOR_SMILING)
+	Angger tersenyum dan mengangguk setuju. Kalian berdua bergerak mendekati antrean. Setelah menunggu sebentar, giliran kalian tiba di depan penjual. Kamu memesan makanan hangat dan minuman segar untuk dinikmati bersama di tengah suasana kantin yang riuh.
+	do change_actor(BG.ACTOR_SEC)
+	Saat pesanan selesai disiapkan, Angger mengeluarkan dompet kecil dari saku seragamnya. 
+	Angger: Terima kasih ya sudah diajak ke sini. Berapa bagianku? Biar aku ganti.
+	ucapnya ramah sambil bersiap mengambil uang.
+	
+	do change_actor(null)
+	- Bayar punya Angger
+		do add_relation(1)
+		do add_verbal(1)
+		do change_bg(BG.CANTEEN2)
+		Kamu menyunggingkan senyum tipis lalu melambaikan tangan pelan. "Tidak usah, biar aku yang bayar kali ini. Anggap saja salam kenal di hari pertama sekolah."
+		do change_actor(BG.ACTOR_WORRIED)
+		do AudioManager.play_voice(AudioManager.VOICE_EEHH)
+		Angger sempat terkejut mendengar ucapanmu. Rona tipis muncul di pipinya sebelum senyum hangat dan jujur mengembang sempurna di wajahnya.
+		do change_actor(BG.ACTOR_SEC)
+		Angger: Wah, terima kasih banyak ya!
+		ucap Angger dengan nada tulus. Ia memasukkan kembali dompetnya ke dalam saku.
+		do change_actor(BG.ACTOR_YOU)
+		do AudioManager.play_voice(AudioManager.VOICE_EHEHEH)
+		Angger: Kalau begitu, di kesempatan berikutnya giliran aku yang traktir kamu, janji ya.
+	- Bayar sendiri
+		do change_bg(BG.CANTEEN2)
+		Kamu menyunggingkan senyum wajar lalu menyebutkan nominal harga makanannya. "total punya kamu jadi sekian. Kita bagi dua saja ya."
+		do change_actor(BG.ACTOR_SMILING)
+		do AudioManager.play_voice(AudioManager.VOICE_EHEHEH)
+		Angger mengangguk lega. Ia menyerahkan uang pas sesuai bagiannya dengan senyuman santai. "Terima kasih ya. Aku agak tidak enak kalau harus dibayari di hari pertama," terkekeh pelan sembari menerima kembalian. Sikap terus terangmu membuatnya merasa nyaman tanpa ada rasa sungkan atau canggung.
+		do change_actor(null)
+		Kalian berdua berjalan membawa makanan dan minuman menuju salah satu meja kosong di tepi kantin. Setelah duduk, kalian mulai menikmati pesanan di tengah riuhnya suasana sekitar.
+
+	do change_actor(null)
+	do change_bg(BG.CANTEEN)
+	
+	Kalian berdua mengambil tempat duduk di salah satu meja kantin yang terhindar dari keriuhan utama. Setelah meletakkan makanan dan minuman di atas meja, Angger menyeruput minumannya sejenak, lalu menatapmu dengan senyum ramah.
+	do change_actor(BG.ACTOR_SEC)
+	do AudioManager.play_voice(AudioManager.VOICE_HMM)
+	Angger: Ngomong-ngomong... tadi pas sesi perkenalan di kelas, aku belum sempat dengar banyak cerita tentang kamu. Kalau di luar jam sekolah, biasanya kamu paling suka menghabiskan waktu buat apa?
+	
+	do change_actor(null)
+	Ia menyimak dengan saksama, menunggu jawabanmu sembari menikmati makanan hangatnya.
+	
+	- Hobi
+		- Bermain game
+			do end(0)
+			=> END
+		- Mendengar musik
+			do end(1)
+			=> END
+		- Membaca
+			do end(2)
+			=> END
+		- Menulis
+			do end(3)
+			=> END
+	
+	- Kerja part-time
+		do end(4)
+		=> END
+
+do end(5)
+=> END

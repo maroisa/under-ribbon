@@ -1,0 +1,21 @@
+~ start
+do change_bg(BG.LIBRARY)
+
+do AudioManager.play_voice(AudioManager.VOICE_UUUHHH)
+"kalau kamu tidak keberatan, apa kita bisa jalan ke gerbang depan bersama-sama?"
+
+do Transitioner.fade_only()
+do play_text(0)
+do change_bg(BG.END)
+do Transitioner.fade_only()
+
+Alya: Jujur, hari pertamaku di sekolah ini terasa sangat berharga karena ada kamu.
+ucap Alya lembut dengan binar mata yang berseri. 
+do AudioManager.play_voice(AudioManager.VOICE_EHEHEH)
+Alya: Sampai jumpa besok ya... Aku bakal nunggu momen sekelas sama kamu lagi.
+
+do Transitioner.fade_only()
+do play_text(1)
+do end()
+
+=> END
