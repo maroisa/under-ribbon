@@ -11,6 +11,9 @@ const credits: Dictionary = {
 var current_credit = 0
 
 func _ready() -> void:
+	$M/Button.pressed.connect(func():
+		Transitioner.fade_to(load("res://scenes/main_menu.tscn")))
+	
 	$AnimationPlayer.animation_finished.connect(func(anim_name: StringName):
 		next())
 
