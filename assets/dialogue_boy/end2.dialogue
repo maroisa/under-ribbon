@@ -1,7 +1,7 @@
 ~ start
 do change_bg(BG.CORRIDOR_EVENING)
 
-Setelah merapikan perlengkapan masing-masing, kamu melangkah keluar kelas beriringan bersama Alya. kalian berdua berjalan santai menyusuri koridor berlantai granit yang diterangi paparan cahaya senja jingga keemasan
+Setelah merapikan perlengkapan masing-masing, kamu melangkah keluar kelas beriringan bersama Angger. kalian berdua berjalan santai menyusuri koridor berlantai granit yang diterangi paparan cahaya senja jingga keemasan
 Obrolan ringan tentang kesan hari pertama sekolah mengalir secara alami dan menyenangkan hingga kalian tiba di area gerbang utama sekolah.
 
 do Transitioner.fade_only()

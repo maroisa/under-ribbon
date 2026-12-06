@@ -2,7 +2,7 @@ extends Node
 
 var texts = [
 	"Kamu melangkah keluar menyusuri koridor dan melewati gerbang utama sekolah seorang diri di bawah naungan sinar senja. Tidak ada percakapan berkesan atau hubungan dekat yang terjalin dengan teman sebangkumu.",
-	"Bagi Alya maupun dirimu, hari pertama ini hanya berlalu sebagai formalitas murid baru yang saling menjaga jarak. Kamu menyampirkan tas di pundak dan melanjutkan perjalanan pulang menuju rumah secara mandiri.",
+	"Bagi Angger maupun dirimu, hari pertama ini hanya berlalu sebagai formalitas murid baru yang saling menjaga jarak. Kamu menyampirkan tas di pundak dan melanjutkan perjalanan pulang menuju rumah secara mandiri.",
 	
 ]
 

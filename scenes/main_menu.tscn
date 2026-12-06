@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bj3q781md30en"]
 
 [ext_resource type="Script" uid="uid://duis030xvuoa3" path="res://scenes/main_menu.gd" id="1_ekxnf"]
-[ext_resource type="Texture2D" uid="uid://cxoy373184fkr" path="res://assets/backgrounds/class.jpg" id="1_l6cm7"]
+[ext_resource type="Texture2D" uid="uid://cxoy373184fkr" path="res://assets/backgrounds_boy/class.jpg" id="1_l6cm7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqqt6"]
 bg_color = Color(0, 0, 0, 0.39215687)
@@ -25,6 +25,10 @@ content_margin_top = 10.0
 content_margin_right = 10.0
 content_margin_bottom = 10.0
 bg_color = Color(0, 0, 0, 0.19607843)
+
+[sub_resource type="Theme" id="Theme_ekxnf"]
+Button/font_sizes/font_size = 20
+Label/font_sizes/font_size = 20
 
 [node name="MainMenu" type="Control" unique_id=1878629168]
 layout_mode = 3
@@ -71,6 +75,7 @@ theme_override_constants/margin_bottom = 50
 
 [node name="MainTab" type="VBoxContainer" parent="BG/M/P/M" unique_id=1349869048]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 0
 
@@ -125,8 +130,8 @@ alignment = 0
 
 [node name="SettingsTab" type="VBoxContainer" parent="BG/M/P/M" unique_id=12176752]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
+theme = SubResource("Theme_ekxnf")
 
 [node name="BackButton" type="Button" parent="BG/M/P/M/SettingsTab" unique_id=1318298081]
 layout_mode = 2
@@ -135,18 +140,62 @@ theme_override_constants/outline_size = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_l6cm7")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_l6cm7")
 theme_override_styles/hover = SubResource("StyleBoxFlat_ekxnf")
-text = "< Kembali"
+text = "Kembali"
 alignment = 0
 
-[node name="Fullscreen" type="HBoxContainer" parent="BG/M/P/M/SettingsTab" unique_id=740771572]
+[node name="M" type="MarginContainer" parent="BG/M/P/M/SettingsTab" unique_id=1540780790]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
+size_flags_vertical = 3
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_right = 100
 
-[node name="Label" type="Label" parent="BG/M/P/M/SettingsTab/Fullscreen" unique_id=958189889]
-custom_minimum_size = Vector2(256, 0)
+[node name="VB" type="VBoxContainer" parent="BG/M/P/M/SettingsTab/M" unique_id=549949578]
 layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Fullscreen" type="HBoxContainer" parent="BG/M/P/M/SettingsTab/M/VB" unique_id=250647764]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="BG/M/P/M/SettingsTab/M/VB/Fullscreen" unique_id=1728801160]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Fullscreen"
 
-[node name="CheckButton" type="CheckButton" parent="BG/M/P/M/SettingsTab/Fullscreen" unique_id=729244528]
+[node name="CheckButton" type="CheckButton" parent="BG/M/P/M/SettingsTab/M/VB/Fullscreen" unique_id=1526140467]
 layout_mode = 2
+
+[node name="MasterVolume" type="VBoxContainer" parent="BG/M/P/M/SettingsTab/M/VB" unique_id=1965374661]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="BG/M/P/M/SettingsTab/M/VB/MasterVolume" unique_id=553607992]
+layout_mode = 2
+text = "Master Volume (100%)"
+
+[node name="HSlider" type="HSlider" parent="BG/M/P/M/SettingsTab/M/VB/MasterVolume" unique_id=184765105]
+layout_mode = 2
+step = 5.0
+value = 100.0
+
+[node name="MusicVolume" type="VBoxContainer" parent="BG/M/P/M/SettingsTab/M/VB" unique_id=2131012787]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="BG/M/P/M/SettingsTab/M/VB/MusicVolume" unique_id=1866801148]
+layout_mode = 2
+text = "Music Volume (100%)"
+
+[node name="HSlider" type="HSlider" parent="BG/M/P/M/SettingsTab/M/VB/MusicVolume" unique_id=1805415174]
+layout_mode = 2
+step = 5.0
+value = 100.0
+
+[node name="VoiceVolume" type="VBoxContainer" parent="BG/M/P/M/SettingsTab/M/VB" unique_id=1824002371]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="BG/M/P/M/SettingsTab/M/VB/VoiceVolume" unique_id=133256830]
+layout_mode = 2
+text = "Voice Volume (100%)"
+
+[node name="HSlider" type="HSlider" parent="BG/M/P/M/SettingsTab/M/VB/VoiceVolume" unique_id=1951265116]
+layout_mode = 2
+step = 5.0
+value = 100.0

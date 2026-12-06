@@ -4,7 +4,7 @@ var dialogue = preload("res://assets/dialogue_boy/end2.dialogue")
 
 var texts = [
 	[
-		"Alya menghentikan langkahnya dan membalikkan badan menghadap padamu dengan senyuman ramah."
+		"Angger menghentikan langkahnya dan membalikkan badan menghadap padamu dengan senyuman ramah."
 	],
 	[
 		"Kamu membalas ucapan pamitnya dengan anggukan ramah dan mengutarakannya agar ia berhati-hati di jalan."

@@ -6,6 +6,8 @@ func _ready() -> void:
 	BG.set_script(null)
 	BG.set_script(BGBoy)
 	
+	GameManager.reset_points()
+	
 	if BG.has_method("_ready"):
 		BG._ready()
 	

@@ -5,10 +5,10 @@ var dialogue = preload("res://assets/dialogue_boy/end3.dialogue")
 var texts = [
 	[
 		"Kamu tersenyum ramah dan mengutarakan bahwa kamu sangat senang bisa berjalan bersamanya.",
-		"Setibanya di gerbang depan, Alya memegang tali tasnya erat-erat lalu menatap matamu penuh kehangatan.",
+		"Setibanya di gerbang depan, Angger memegang tali tasnya erat-erat lalu menatap matamu penuh kehangatan.",
 	],
 	[
-		"Alya melambaikan tangannya dengan senyuman anggun sebelum melangkah menuju mobil jemputannya. Kamu memperhatikan langkahnya dengan perasaan hangat saat hari pertama sekolah resmi usai."
+		"Angger melambaikan tangannya dengan senyuman anggun sebelum melangkah menuju mobil jemputannya. Kamu memperhatikan langkahnya dengan perasaan hangat saat hari pertama sekolah resmi usai."
 	]
 ]
 

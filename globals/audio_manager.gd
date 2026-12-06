@@ -19,6 +19,14 @@ const VOICE_OKEE: AudioStreamWAV = preload("res://assets/voices/okee.wav")
 const VOICE_UUUHHH: AudioStreamWAV = preload("res://assets/voices/uuuhhh.wav")
 const VOICE_WAAAHH: AudioStreamWAV = preload("res://assets/voices/waaahh.wav")
 
+const BUS_MASTER: StringName = &"Master"
+const BUS_MUSIC: StringName = &"Music"
+const BUS_VOICE: StringName = &"Voice"
+
+var master_volume: float = 100.0
+var music_volume: float = 100.0
+var voice_volume: float = 100.0
+
 var _bgm_player: AudioStreamPlayer
 var _sfx_player: AudioStreamPlayer
 var _voice_player: AudioStreamPlayer
@@ -28,24 +36,74 @@ func _ready() -> void:
 	# Tetap berjalan mulus meskipun SceneTree dipause saat efek fade Transitioner
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
+	_setup_audio_buses()
+
 	_bgm_player = AudioStreamPlayer.new()
 	_bgm_player.name = "BGMPlayer"
-	_bgm_player.bus = &"Master"
+	_bgm_player.bus = BUS_MUSIC
 	add_child(_bgm_player)
 
 	_sfx_player = AudioStreamPlayer.new()
 	_sfx_player.name = "SFXPlayer"
-	_sfx_player.bus = &"Master"
+	_sfx_player.bus = BUS_MASTER
 	_sfx_player.max_polyphony = 4
 	add_child(_sfx_player)
 
 	_voice_player = AudioStreamPlayer.new()
 	_voice_player.name = "VoicePlayer"
-	_voice_player.bus = &"Master"
+	_voice_player.bus = BUS_VOICE
 	add_child(_voice_player)
+
+	_apply_bus_volume(BUS_MASTER, master_volume)
+	_apply_bus_volume(BUS_MUSIC, music_volume)
+	_apply_bus_volume(BUS_VOICE, voice_volume)
 
 	get_tree().node_added.connect(_on_node_added)
 	_connect_existing_buttons(get_tree().root)
+
+
+func _setup_audio_buses() -> void:
+	_ensure_bus(BUS_MUSIC, BUS_MASTER)
+	_ensure_bus(BUS_VOICE, BUS_MASTER)
+
+
+func _ensure_bus(bus_name: StringName, send_to: StringName) -> void:
+	if AudioServer.get_bus_index(bus_name) != -1:
+		return
+
+	AudioServer.add_bus()
+	var bus_idx: int = AudioServer.bus_count - 1
+	AudioServer.set_bus_name(bus_idx, String(bus_name))
+	AudioServer.set_bus_send(bus_idx, send_to)
+
+
+func _apply_bus_volume(bus_name: StringName, volume_percent: float) -> void:
+	var bus_idx: int = AudioServer.get_bus_index(bus_name)
+	if bus_idx == -1:
+		return
+
+	var clamped: float = clampf(volume_percent, 0.0, 100.0)
+	if clamped <= 0.0:
+		AudioServer.set_bus_mute(bus_idx, true)
+		AudioServer.set_bus_volume_db(bus_idx, -80.0)
+	else:
+		AudioServer.set_bus_mute(bus_idx, false)
+		AudioServer.set_bus_volume_db(bus_idx, linear_to_db(clamped / 100.0))
+
+
+func set_master_volume(volume_percent: float) -> void:
+	master_volume = clampf(volume_percent, 0.0, 100.0)
+	_apply_bus_volume(BUS_MASTER, master_volume)
+
+
+func set_music_volume(volume_percent: float) -> void:
+	music_volume = clampf(volume_percent, 0.0, 100.0)
+	_apply_bus_volume(BUS_MUSIC, music_volume)
+
+
+func set_voice_volume(volume_percent: float) -> void:
+	voice_volume = clampf(volume_percent, 0.0, 100.0)
+	_apply_bus_volume(BUS_VOICE, voice_volume)
 
 
 func _on_node_added(node: Node) -> void:
