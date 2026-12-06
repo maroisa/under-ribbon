@@ -1,10 +1,16 @@
 [gd_scene format=3 uid="uid://bj3q781md30en"]
 
+[ext_resource type="Theme" uid="uid://cmo73bplyaxy4" path="res://assets/default.theme" id="1_bqqt6"]
 [ext_resource type="Script" uid="uid://duis030xvuoa3" path="res://scenes/main_menu.gd" id="1_ekxnf"]
 [ext_resource type="Texture2D" uid="uid://cxoy373184fkr" path="res://assets/backgrounds_boy/class.jpg" id="1_l6cm7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqqt6"]
-bg_color = Color(0, 0, 0, 0.39215687)
+bg_color = Color(0.047058824, 0, 0.24705882, 0.39215687)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.67058825, 0.3882353, 0.5686275, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l6cm7"]
 content_margin_left = 10.0
@@ -12,23 +18,14 @@ content_margin_top = 10.0
 content_margin_right = 10.0
 content_margin_bottom = 10.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l6cm7"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c61xl"]
 content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(0, 0, 0, 0.39215687)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ekxnf"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(0, 0, 0, 0.19607843)
-
-[sub_resource type="Theme" id="Theme_ekxnf"]
-Button/font_sizes/font_size = 20
-Label/font_sizes/font_size = 20
+bg_color = Color(0.98039216, 0.8627451, 0.8509804, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.67058825, 0.3882353, 0.5686275, 1)
 
 [node name="MainMenu" type="Control" unique_id=1878629168]
 layout_mode = 3
@@ -37,6 +34,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_bqqt6")
 script = ExtResource("1_ekxnf")
 
 [node name="BG" type="TextureRect" parent="." unique_id=1109852245]
@@ -75,7 +73,6 @@ theme_override_constants/margin_bottom = 50
 
 [node name="MainTab" type="VBoxContainer" parent="BG/M/P/M" unique_id=1349869048]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 theme_override_constants/separation = 0
 
@@ -101,8 +98,8 @@ layout_mode = 2
 theme_override_constants/outline_size = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxEmpty_l6cm7")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_l6cm7")
-theme_override_styles/hover = SubResource("StyleBoxFlat_ekxnf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c61xl")
+theme_override_styles/hover = SubResource("StyleBoxFlat_c61xl")
 text = "START"
 alignment = 0
 
@@ -112,8 +109,8 @@ layout_mode = 2
 theme_override_constants/outline_size = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxEmpty_l6cm7")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_l6cm7")
-theme_override_styles/hover = SubResource("StyleBoxFlat_ekxnf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c61xl")
+theme_override_styles/hover = SubResource("StyleBoxFlat_c61xl")
 text = "SETTINGS"
 alignment = 0
 
@@ -123,23 +120,23 @@ layout_mode = 2
 theme_override_constants/outline_size = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxEmpty_l6cm7")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_l6cm7")
-theme_override_styles/hover = SubResource("StyleBoxFlat_ekxnf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c61xl")
+theme_override_styles/hover = SubResource("StyleBoxFlat_c61xl")
 text = "EXIT"
 alignment = 0
 
 [node name="SettingsTab" type="VBoxContainer" parent="BG/M/P/M" unique_id=12176752]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
-theme = SubResource("Theme_ekxnf")
 
 [node name="BackButton" type="Button" parent="BG/M/P/M/SettingsTab" unique_id=1318298081]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_constants/outline_size = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_l6cm7")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_l6cm7")
-theme_override_styles/hover = SubResource("StyleBoxFlat_ekxnf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c61xl")
+theme_override_styles/hover = SubResource("StyleBoxFlat_c61xl")
 text = "Kembali"
 alignment = 0
 
