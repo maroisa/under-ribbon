@@ -7,10 +7,36 @@ func _ready() -> void:
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.text = build_accumulation_text()
 
+	_setup_trait_buttons()
+
 	$M/P/M/VB/Button.pressed.connect(func() -> void:
 		GameManager.reset_points()
 		Transitioner.fade_to(load("res://scenes/credits.tscn"))
 	)
+
+
+func _setup_trait_buttons() -> void:
+	var points: Dictionary = GameManager.get_accumulated_points()
+	var dominant_traits: Dictionary = GameManager.get_dominant_traits()
+
+	for column: Node in $M/P/M/VB/HB.get_children():
+		var dimension_key: String = ""
+		for child: Node in column.get_children():
+			if child is Label:
+				dimension_key = child.name.to_lower()
+				child.text = child.name.to_upper()
+			elif child is Button:
+				var trait_key: String = child.name.to_lower()
+				var score: int = int(points.get(trait_key, 0))
+				var dominant: String = dominant_traits.get(dimension_key, "")
+				var is_dominant: bool = (
+					score > 0
+					and not dimension_key.is_empty()
+					and (dominant == trait_key or dominant == "balanced")
+				)
+				child.text = "%s (%d)" % [child.name, score]
+				child.focus_mode = Control.FOCUS_NONE
+				child.set_pressed_no_signal(is_dominant)
 
 
 func build_accumulation_text() -> String:
@@ -21,30 +47,7 @@ func build_accumulation_text() -> String:
 	var lines: PackedStringArray = [
 		"HASIL AKUMULASI POIN - %s" % GameManager.username,
 		"Ending Tercapai: %s" % get_ending_title(ending),
-		"",
-		"Rincian Poin:",
-		"• Relation      : %d poin" % GameManager.relation,
-		"• Processing    : Active (%d)  |  Reflective (%d)  -> Dominan: %s" % [
-			GameManager.active,
-			GameManager.reflective,
-			format_trait_label(traits["processing"]),
-		],
-		"• Perception    : Sensory (%d) |  Intuitive (%d)   -> Dominan: %s" % [
-			GameManager.sensory,
-			GameManager.intuitive,
-			format_trait_label(traits["perception"]),
-		],
-		"• Input         : Visual (%d)  |  Verbal (%d)      -> Dominan: %s" % [
-			GameManager.visual,
-			GameManager.verbal,
-			format_trait_label(traits["input"]),
-		],
-		"• Understanding : Sequential (%d) | Global (%d)   -> Dominan: %s" % [
-			GameManager.sequential,
-			GameManager.global,
-			format_trait_label(traits["understanding"]),
-		],
-		"• Total Poin    : %d poin" % total_score,
+		"Relation: %d poin  |  Total Poin: %d poin" % [GameManager.relation, total_score],
 		"",
 		"Kesimpulan:",
 		"%s %s" % [get_ending_conclusion(ending), build_trait_conclusion(traits)],
@@ -56,7 +59,7 @@ func build_accumulation_text() -> String:
 func get_ending_title(ending: GameManager.Ending) -> String:
 	match ending:
 		GameManager.Ending.END_3:
-			return "Ending 3 - Lebih Dekat dari Teman (Romantis / Lorong)"
+			return "Ending 3 - Lebih Dekat dari Teman"
 		GameManager.Ending.END_2:
 			return "Ending 2 - Teman Baik"
 		GameManager.Ending.END_1, _:
@@ -116,9 +119,3 @@ func build_trait_conclusion(traits: Dictionary) -> String:
 		input_desc,
 		understanding_desc,
 	]
-
-
-func format_trait_label(trait_key: String) -> String:
-	if trait_key == "balanced":
-		return "Seimbang"
-	return trait_key.capitalize()

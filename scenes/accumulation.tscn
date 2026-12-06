@@ -1,10 +1,46 @@
 [gd_scene format=3 uid="uid://dsaovuwl6nwry"]
 
 [ext_resource type="Script" uid="uid://bc4joyqp0epqf" path="res://scenes/accumulation.gd" id="1_gq6vx"]
-[ext_resource type="Texture2D" uid="uid://bgunl4m4jdb5" path="res://assets/backgrounds/yard.jpg" id="1_kkhyb"]
+[ext_resource type="Texture2D" uid="uid://bgunl4m4jdb5" path="res://assets/backgrounds_boy/yard.jpg" id="1_kkhyb"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kkhyb"]
-bg_color = Color(0, 0, 0, 0.60784316)
+bg_color = Color(0.047058824, 0, 0.24705882, 0.39215687)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.67058825, 0.3882353, 0.5686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bjdye"]
+bg_color = Color(0.67058825, 0.3882353, 0.5686275, 0.19607843)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.87058824, 0.6745098, 0.7921569, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qg2or"]
+bg_color = Color(0.67058825, 0.3882353, 0.5686275, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.87058824, 0.6745098, 0.7921569, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kkhyb"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ys64"]
+content_margin_left = 10.0
+bg_color = Color(0.98039216, 0.8627451, 0.8509804, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.67058825, 0.3882353, 0.5686275, 1)
 
 [node name="Accumulation" type="TextureRect" unique_id=896111472]
 anchors_preset = 15
@@ -41,6 +77,186 @@ theme_override_constants/margin_bottom = 50
 
 [node name="VB" type="VBoxContainer" parent="M/P/M" unique_id=1243398240]
 layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="HB" type="HBoxContainer" parent="M/P/M/VB" unique_id=317870396]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 40
+
+[node name="VB" type="VBoxContainer" parent="M/P/M/VB/HB" unique_id=934794479]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="Processing" type="Label" parent="M/P/M/VB/HB/VB" unique_id=548463492]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_colors/font_outline_color = Color(0.5529412, 0.3019608, 0.46666667, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 20
+text = "INPUT"
+horizontal_alignment = 1
+
+[node name="Active" type="Button" parent="M/P/M/VB/HB/VB" unique_id=700350431]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_colors/font_focus_color = Color(0.67058825, 0.3882353, 0.5686275, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_bjdye")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qg2or")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bjdye")
+toggle_mode = true
+button_mask = 0
+text = "Lorem Ipsum"
+
+[node name="Reflective" type="Button" parent="M/P/M/VB/HB/VB" unique_id=1583148111]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_colors/font_focus_color = Color(0.67058825, 0.3882353, 0.5686275, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_bjdye")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qg2or")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bjdye")
+toggle_mode = true
+button_pressed = true
+button_mask = 0
+text = "Lorem Ipsum"
+
+[node name="VB2" type="VBoxContainer" parent="M/P/M/VB/HB" unique_id=1966299067]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="Perception" type="Label" parent="M/P/M/VB/HB/VB2" unique_id=500786411]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_colors/font_outline_color = Color(0.5529412, 0.3019608, 0.46666667, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 20
+text = "INPUT"
+horizontal_alignment = 1
+
+[node name="Sensory" type="Button" parent="M/P/M/VB/HB/VB2" unique_id=1759427800]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_colors/font_focus_color = Color(0.67058825, 0.3882353, 0.5686275, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_bjdye")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qg2or")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bjdye")
+toggle_mode = true
+button_mask = 0
+text = "Lorem Ipsum"
+
+[node name="Intuitive" type="Button" parent="M/P/M/VB/HB/VB2" unique_id=1147053812]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_colors/font_focus_color = Color(0.67058825, 0.3882353, 0.5686275, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_bjdye")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qg2or")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bjdye")
+toggle_mode = true
+button_pressed = true
+button_mask = 0
+text = "Lorem Ipsum"
+
+[node name="VB3" type="VBoxContainer" parent="M/P/M/VB/HB" unique_id=1311893523]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="Input" type="Label" parent="M/P/M/VB/HB/VB3" unique_id=300396554]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_colors/font_outline_color = Color(0.5529412, 0.3019608, 0.46666667, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 20
+text = "INPUT"
+horizontal_alignment = 1
+
+[node name="Visual" type="Button" parent="M/P/M/VB/HB/VB3" unique_id=2080906670]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_colors/font_focus_color = Color(0.67058825, 0.3882353, 0.5686275, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_bjdye")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qg2or")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bjdye")
+toggle_mode = true
+button_pressed = true
+button_mask = 0
+text = "Lorem Ipsum"
+
+[node name="Verbal" type="Button" parent="M/P/M/VB/HB/VB3" unique_id=1787490517]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_colors/font_focus_color = Color(0.67058825, 0.3882353, 0.5686275, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_bjdye")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qg2or")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bjdye")
+toggle_mode = true
+button_pressed = true
+button_mask = 0
+text = "Lorem Ipsum"
+
+[node name="VB4" type="VBoxContainer" parent="M/P/M/VB/HB" unique_id=2119604771]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="Understanding" type="Label" parent="M/P/M/VB/HB/VB4" unique_id=43096251]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_colors/font_outline_color = Color(0.5529412, 0.3019608, 0.46666667, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 20
+text = "INPUT"
+horizontal_alignment = 1
+
+[node name="Sequential" type="Button" parent="M/P/M/VB/HB/VB4" unique_id=44109619]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_colors/font_focus_color = Color(0.67058825, 0.3882353, 0.5686275, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_bjdye")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qg2or")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bjdye")
+toggle_mode = true
+button_pressed = true
+button_mask = 0
+text = "Lorem Ipsum"
+
+[node name="Global" type="Button" parent="M/P/M/VB/HB/VB4" unique_id=1584348362]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_colors/font_focus_color = Color(0.67058825, 0.3882353, 0.5686275, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_bjdye")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qg2or")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bjdye")
+toggle_mode = true
+button_pressed = true
+button_mask = 0
+text = "Lorem Ipsum"
 
 [node name="Label" type="Label" parent="M/P/M/VB" unique_id=1490675223]
 unique_name_in_owner = true
@@ -49,4 +265,12 @@ size_flags_vertical = 3
 
 [node name="Button" type="Button" parent="M/P/M/VB" unique_id=222934799]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8980392, 0.9843137, 1)
+theme_override_colors/font_focus_color = Color(0.87058824, 0.6745098, 0.7921569, 1)
+theme_override_colors/font_pressed_color = Color(0.67058825, 0.3882353, 0.5686275, 1)
+theme_override_colors/font_hover_color = Color(0.67058825, 0.3882353, 0.5686275, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.67058825, 0.3882353, 0.5686275, 1)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_kkhyb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2ys64")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2ys64")
 text = "Kembali"
