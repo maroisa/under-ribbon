@@ -45,7 +45,7 @@ func _ready() -> void:
 
 	_sfx_player = AudioStreamPlayer.new()
 	_sfx_player.name = "SFXPlayer"
-	_sfx_player.bus = BUS_MASTER
+	_sfx_player.bus = BUS_MUSIC
 	_sfx_player.max_polyphony = 4
 	add_child(_sfx_player)
 
