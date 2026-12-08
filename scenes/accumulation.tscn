@@ -2,14 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bc4joyqp0epqf" path="res://scenes/accumulation.gd" id="1_gq6vx"]
 [ext_resource type="Texture2D" uid="uid://bgunl4m4jdb5" path="res://assets/backgrounds_boy/yard.jpg" id="1_kkhyb"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kkhyb"]
-bg_color = Color(0.047058824, 0, 0.24705882, 0.39215687)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.67058825, 0.3882353, 0.5686275, 1)
+[ext_resource type="StyleBox" uid="uid://b31fuiegh4aer" path="res://assets/panel.stylebox" id="3_2ys64"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bjdye"]
 bg_color = Color(0.67058825, 0.3882353, 0.5686275, 0.19607843)
@@ -66,7 +59,7 @@ theme_override_constants/margin_bottom = 50
 
 [node name="P" type="PanelContainer" parent="M" unique_id=1958052755]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_kkhyb")
+theme_override_styles/panel = ExtResource("3_2ys64")
 
 [node name="M" type="MarginContainer" parent="M/P" unique_id=702837879]
 layout_mode = 2

@@ -13,6 +13,9 @@
 [ext_resource type="Texture2D" uid="uid://csb7fsv30ds5o" path="res://assets/icons/skip_hover.svg" id="10_5u0j7"]
 [ext_resource type="Texture2D" uid="uid://c7xg50a85jy7p" path="res://assets/icons/newspaper_pressed.svg" id="12_1htpp"]
 [ext_resource type="Texture2D" uid="uid://dfswtj66bes30" path="res://assets/icons/newspaper_hover.svg" id="13_kjes6"]
+[ext_resource type="Texture2D" uid="uid://cygnw0knljrty" path="res://assets/icons/fullscreen.svg" id="14_3hkp2"]
+[ext_resource type="Texture2D" uid="uid://ddwh1dymgijuc" path="res://assets/icons/fullscreen_pressed.svg" id="15_5u0j7"]
+[ext_resource type="Texture2D" uid="uid://bxwfudatu54i5" path="res://assets/icons/fullscreen_hover.svg" id="16_1htpp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spyqn"]
 content_margin_left = 20.0
@@ -403,10 +406,11 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 mouse_filter = 2
+theme_override_constants/separation = 10
 
 [node name="PauseButton" type="TextureButton" parent="Balloon/M2/HelperContainer" unique_id=484280502]
 process_mode = 3
-custom_maximum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(48, 48)
 layout_mode = 2
 toggle_mode = true
 texture_normal = ExtResource("5_iith2")
@@ -416,7 +420,7 @@ stretch_mode = 4
 
 [node name="SkipButton" type="TextureButton" parent="Balloon/M2/HelperContainer" unique_id=1379143724]
 process_mode = 3
-custom_maximum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(48, 48)
 layout_mode = 2
 texture_normal = ExtResource("8_vr36s")
 texture_pressed = ExtResource("9_3hkp2")
@@ -425,11 +429,22 @@ stretch_mode = 0
 
 [node name="LogButton" type="TextureButton" parent="Balloon/M2/HelperContainer" unique_id=665337423]
 process_mode = 3
-custom_maximum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(48, 48)
 layout_mode = 2
 texture_normal = ExtResource("6_qg3bx")
 texture_pressed = ExtResource("12_1htpp")
 texture_hover = ExtResource("13_kjes6")
+stretch_mode = 0
+
+[node name="HideButton" type="TextureButton" parent="Balloon/M2" unique_id=214570788]
+process_mode = 3
+custom_maximum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+texture_normal = ExtResource("14_3hkp2")
+texture_pressed = ExtResource("15_5u0j7")
+texture_hover = ExtResource("16_1htpp")
 stretch_mode = 0
 
 [node name="LogContainer" type="ColorRect" parent="Balloon" unique_id=141349031]

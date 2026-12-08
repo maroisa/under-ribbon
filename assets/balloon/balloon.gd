@@ -74,11 +74,15 @@ var mutation_cooldown: Timer = Timer.new()
 @onready var log_container: ColorRect = %LogContainer
 @onready var log_label: Label = %LogLabel
 @onready var skip_button: TextureButton = $Balloon/M2/HelperContainer/SkipButton
+@onready var hide_button: TextureButton = $Balloon/M2/HideButton
+@onready var dialogue_box: VBoxContainer = $Balloon/VB
+@onready var helper_container: HBoxContainer = $Balloon/M2/HelperContainer
 
 const SKIP_DELAY: float = 0.08
 
 var log_scroll: ScrollContainer = null
 var is_skipping: bool = false
+var is_ui_hidden: bool = false
 var _is_skip_advancing: bool = false
 
 
@@ -97,11 +101,12 @@ func _ready() -> void:
 	
 	skip_button.toggle_mode = true
 	skip_button.toggled.connect(_on_skip_toggled)
+	hide_button.toggle_mode = true
+	hide_button.toggled.connect(_on_hide_toggled)
 	GameManager.skip_stopped.connect(_stop_skip)
 	$Balloon/M2/HelperContainer/LogButton.pressed.connect(_toggle_log)
 	$Balloon/M2/HelperContainer/PauseButton.toggled.connect(func(toggle_mode: bool):
 		get_tree().paused = toggle_mode)
-
 
 	if auto_start:
 		if not is_instance_valid(dialogue_resource):
@@ -235,6 +240,14 @@ func _exit_tree() -> void:
 
 
 func _on_balloon_gui_input(event: InputEvent) -> void:
+	if is_ui_hidden:
+		var clicked: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed()
+		if clicked or event.is_action_pressed(next_action) or event.is_action_pressed(skip_action):
+			get_viewport().set_input_as_handled()
+			AudioManager.play_click()
+			_set_ui_hidden(false)
+		return
+
 	if log_container.visible:
 		get_viewport().set_input_as_handled()
 		return
@@ -272,7 +285,7 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 
 
 func _on_responses_menu_response_selected(response: DialogueResponse) -> void:
-	if log_container.visible:
+	if log_container.visible or is_ui_hidden:
 		return
 	GameManager.add_log("> Pilihan (%s)" % GameManager.username, response.text)
 	next(response.next_id)
@@ -306,6 +319,24 @@ func _setup_log_ui() -> void:
 		label_parent.add_child(log_scroll)
 		log_label.reparent(log_scroll)
 		log_label.owner = self
+
+func _on_hide_toggled(toggled_on: bool) -> void:
+	_set_ui_hidden(toggled_on)
+
+
+func _set_ui_hidden(hidden: bool) -> void:
+	is_ui_hidden = hidden
+	if is_instance_valid(hide_button) and hide_button.button_pressed != hidden:
+		hide_button.set_pressed_no_signal(hidden)
+
+	if hidden:
+		_stop_skip()
+		if log_container.visible:
+			$AnimationPlayer.play("log_hide")
+
+	dialogue_box.visible = not hidden
+	helper_container.visible = not hidden
+
 
 func _on_skip_toggled(toggled_on: bool) -> void:
 	if not toggled_on:
