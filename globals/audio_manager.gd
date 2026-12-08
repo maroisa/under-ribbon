@@ -30,6 +30,8 @@ var voice_volume: float = 100.0
 var _bgm_player: AudioStreamPlayer
 var _sfx_player: AudioStreamPlayer
 var _voice_player: AudioStreamPlayer
+var _current_bgm_key: String = ""
+var _bgm_hash_cache: Dictionary = {}
 
 
 func _ready() -> void:
@@ -123,21 +125,49 @@ func _connect_button(button: BaseButton) -> void:
 		button.pressed.connect(play_click)
 
 
+func _get_bgm_key(stream: AudioStream) -> String:
+	if stream == null:
+		return ""
+
+	var path: String = stream.resource_path
+	if not path.is_empty() and _bgm_hash_cache.has(path):
+		return _bgm_hash_cache[path]
+
+	var key: String = path if not path.is_empty() else str(stream.get_instance_id())
+	if stream is AudioStreamMP3 and not stream.data.is_empty():
+		var ctx := HashingContext.new()
+		ctx.start(HashingContext.HASH_MD5)
+		ctx.update(stream.data)
+		key = ctx.finish().hex_encode()
+
+	if not path.is_empty():
+		_bgm_hash_cache[path] = key
+	return key
+
+
 func play_bgm(stream: AudioStream, volume_db: float = 0.0) -> void:
 	if stream == null:
 		return
 
-	if _bgm_player.stream == stream and _bgm_player.playing:
+	var next_key: String = _get_bgm_key(stream)
+	var is_same_stream: bool = (
+		_bgm_player.stream == stream
+		or (not _current_bgm_key.is_empty() and _current_bgm_key == next_key)
+	)
+	if is_same_stream and _bgm_player.playing:
+		_bgm_player.volume_db = volume_db
 		return
 
 	if stream is AudioStreamMP3:
 		stream.loop = true
 
+	_current_bgm_key = next_key
 	_bgm_player.stream = stream
 	_bgm_player.volume_db = volume_db
 	_bgm_player.play()
 
 func stop_bgm() -> void:
+	_current_bgm_key = ""
 	_bgm_player.stop()
 
 
